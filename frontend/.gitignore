@@ -41,3 +41,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Private source materials: publish only prepared copies
+/public/about-documents/*.jpg
+!/public/about-documents/*-clean.jpg
+/public/case-showerglass-assets/source-pages/
