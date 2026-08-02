@@ -1,0 +1,98 @@
+<div class="container">
+  <app-site-header />
+
+  <main class="case-page">
+    <a class="case-back" href="/#cases">← Все кейсы</a>
+
+    <section class="case-hero">
+      <div>
+        <div class="eyebrow">{{ caseStudy.eyebrow }}</div>
+        <h1>{{ caseStudy.title }}</h1>
+      </div>
+      <div class="case-intro">
+        <span class="mono case-badge">{{ caseStudy.status }}</span>
+        <p>{{ caseStudy.lead }}</p>
+      </div>
+    </section>
+
+    <section class="case-task" aria-labelledby="case-task-title">
+      <div class="mono">Задача</div>
+      <h2 id="case-task-title">{{ caseStudy.task }}</h2>
+    </section>
+
+    <section class="case-section" aria-labelledby="case-focus-title">
+      <div class="case-section-head">
+        <div class="eyebrow">Фокус проекта</div>
+        <h2 id="case-focus-title">Решения, которые определили продукт</h2>
+      </div>
+      <div class="case-highlights">
+        @for (item of caseStudy.highlights; track item.number) {
+          <article>
+            <span class="mono">{{ item.number }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="case-section case-showcase" aria-labelledby="case-interface-title">
+      <div class="case-section-head">
+        <div class="eyebrow">Интерфейс</div>
+        <h2 id="case-interface-title">Десктопная и мобильная версии</h2>
+      </div>
+      <div class="case-screens">
+        <figure class="desktop-screen">
+          <figcaption class="mono">Desktop</figcaption>
+          <div class="screen-frame">
+            <img [src]="caseStudy.desktopImage" [alt]="caseStudy.imageAlt + ' — десктоп'" />
+          </div>
+        </figure>
+        <figure class="mobile-screen">
+          <figcaption class="mono">Mobile</figcaption>
+          <div class="screen-frame">
+            <img [src]="caseStudy.mobileImage" [alt]="caseStudy.imageAlt + ' — мобильная версия'" />
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section case-process" aria-labelledby="case-process-title">
+      <div class="case-section-head">
+        <div class="eyebrow">Ход работы</div>
+        <h2 id="case-process-title">От задачи к рабочему решению</h2>
+      </div>
+      <div class="case-stages">
+        @for (stage of caseStudy.stages; track stage.title; let index = $index) {
+          <article>
+            <span class="mono">0{{ index + 1 }}</span>
+            <div>
+              <h3>{{ stage.title }}</h3>
+              <p>{{ stage.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="case-result" aria-labelledby="case-result-title">
+      <div class="eyebrow">Текущий результат</div>
+      <h2 id="case-result-title">{{ caseStudy.result }}</h2>
+      <div class="case-actions">
+        <a class="button button-light" [href]="caseStudy.detailUrl">Подробный разбор проекта</a>
+        @if (caseStudy.liveUrl) {
+          <a
+            class="case-live-link"
+            [href]="caseStudy.liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Открыть работающий сайт ↗
+          </a>
+        }
+      </div>
+    </section>
+  </main>
+
+  <app-site-footer />
+</div>

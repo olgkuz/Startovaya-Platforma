@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кейс в разработке: персональный сайт петербургской художницы-пейзажиста. Аудитория, визуальное направление, каталог и простая админка.">
+  <title>Кейс сайта художницы — Стартовая / Площадка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600&amp;family=Onest:wght@400;500;600;700&amp;family=Prata&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f4ec;
+      --surface: #fff;
+      --ink: #17202a;
+      --muted: #626b78;
+      --brand: #2447d8;
+      --signal: #f06449;
+      --line: #dcd8cf;
+      --art-paper: #f6f0e7;
+      --art-wall: #e4d8ca;
+      --art-ink: #2d2825;
+      --art-umber: #574137;
+      --art-tide: #2f6c73;
+      --art-clay: #a66346;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Onest, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 56px 96px; }
+    .header { height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-mark { position: relative; width: 38px; height: 38px; flex: none; }
+    .brand-mark::before { content: ""; position: absolute; width: 9px; height: 9px; left: 3px; top: 2px; border-radius: 50%; background: var(--signal); }
+    .brand-mark::after { content: ""; position: absolute; width: 28px; height: 18px; left: 7px; top: 17px; border-left: 4px solid var(--brand); border-bottom: 4px solid var(--brand); }
+    .brand-lockup strong { display: block; font-size: 18px; letter-spacing: -.035em; }
+    .brand-lockup small { color: var(--muted); font-size: 11px; }
+    .back { font-size: 14px; text-underline-offset: 4px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .label { margin-bottom: 22px; color: var(--art-clay); }
+
+    .hero { display: grid; grid-template-columns: .78fr 1.22fr; gap: 68px; align-items: center; padding: 76px 0 90px; }
+    .hero > *, .problem-grid > *, .section-head > *, .visual-head > *, .result-grid > * { min-width: 0; }
+    h1 { margin: 0; max-width: 670px; font-size: clamp(60px, 6.7vw, 100px); line-height: .94; letter-spacing: -.058em; font-weight: 600; }
+    .hero p { max-width: 610px; margin: 30px 0 0; color: #3f4853; font-size: 19px; line-height: 1.58; }
+    .meta { margin-top: 30px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+    .status { display: inline-block; width: fit-content; max-width: 100%; margin-top: 24px; padding: 9px 13px; border-radius: 999px; background: #eedfd3; color: #79503b; font-size: 13px; font-weight: 600; }
+    .hero-visual { position: relative; min-width: 0; margin: 0; padding: 20px 20px 52px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; transform: rotate(1deg); box-shadow: 0 22px 60px rgba(23,32,42,.1); }
+    .hero-visual img { width: 100%; aspect-ratio: 1.22; object-fit: cover; object-position: top; border-radius: 14px; }
+    .caption { position: absolute; left: 22px; bottom: 18px; color: var(--muted); }
+
+    .problem { margin: 0 -56px; padding: 92px 56px; background: var(--art-umber); color: white; }
+    .problem-grid, .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    h2 { margin: 0; font-size: clamp(42px, 5vw, 70px); line-height: 1.02; letter-spacing: -.048em; font-weight: 600; }
+    .problem .label { color: #e6bda8; }
+    .problem-copy { max-width: 750px; font-size: 24px; line-height: 1.45; }
+    .problem-copy span { color: #ddcdc5; }
+    .direct-path { margin-top: 58px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .direct-step { min-height: 156px; padding: 21px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; }
+    .direct-step .mono { color: #e7b69f; }
+    .direct-step strong { display: block; margin-top: 39px; font-size: 16px; line-height: 1.35; }
+
+    .section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 56px; }
+    .section-head p { margin: 0; max-width: 720px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .hypothesis { padding: 18px 20px; border-left: 4px solid var(--art-tide); background: #e3eeed; color: #496365; font-size: 14px; line-height: 1.55; }
+    .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .audience { min-height: 330px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .audience .mono { color: var(--art-tide); }
+    .audience h3 { margin: 46px 0 13px; font-size: 24px; letter-spacing: -.02em; }
+    .audience p { margin: 0; color: var(--muted); line-height: 1.58; }
+    .audience ul { margin: 18px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    .references { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .reference { min-height: 300px; display: flex; flex-direction: column; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .reference .mono { color: var(--art-clay); }
+    .reference h3 { margin: 38px 0 12px; font-size: 25px; }
+    .reference p { margin: 0; color: var(--muted); line-height: 1.58; }
+    .reference a { width: fit-content; margin-top: auto; padding-top: 24px; font-size: 14px; font-weight: 600; text-underline-offset: 4px; }
+
+    .visual-lab { padding: 70px; border-radius: 28px; background: var(--art-paper); border: 1px solid #e1d6ca; }
+    .visual-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; margin-bottom: 52px; }
+    .visual-head p { margin: 0; color: #706862; font-size: 17px; line-height: 1.65; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .swatch { min-height: 154px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid rgba(45,40,37,.12); border-radius: 14px; }
+    .swatch span { font-size: 12px; }
+    .swatch strong { font-size: 13px; }
+    .swatch.paper { background: #f6f0e7; }
+    .swatch.wall { background: #e4d8ca; }
+    .swatch.ink { background: #2d2825; color: white; }
+    .swatch.umber { background: #574137; color: white; }
+    .swatch.tide { background: #2f6c73; color: white; }
+    .swatch.clay { background: #a66346; color: white; }
+    .type-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 42px; }
+    .type-card { min-height: 250px; padding: 29px; border: 1px solid #ded4c9; border-radius: 18px; background: white; }
+    .type-card .mono { color: var(--art-tide); }
+    .prata-sample { margin-top: 45px; color: var(--art-ink); font-family: Prata, Georgia, serif; font-size: 38px; line-height: 1.16; }
+    .manrope-sample { margin-top: 45px; color: var(--art-ink); font-family: Manrope, Arial, sans-serif; font-size: 18px; line-height: 1.65; }
+
+    .art-demo { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: stretch; }
+    .gallery-wall { min-height: 480px; display: grid; place-items: center; padding: 58px; background: var(--art-wall); border-radius: 20px; }
+    .demo-painting { width: 100%; aspect-ratio: 1.38; box-shadow: 0 20px 45px rgba(45,40,37,.18); background:
+      repeating-linear-gradient(7deg, rgba(255,255,255,.12) 0 2px, rgba(56,43,36,.035) 3px 4px, transparent 5px 10px),
+      linear-gradient(176deg, transparent 0 47%, #8f7564 48% 57%, #477980 58% 68%, #2f5d63 69%),
+      linear-gradient(#c8d6d4 0 35%, #dfc1a3 58%, #8d5f49 75%); background-blend-mode: soft-light, normal, normal; }
+    .art-principles { display: grid; gap: 12px; }
+    .art-rule { padding: 24px; border-radius: 16px; background: white; border: 1px solid var(--line); }
+    .art-rule .mono { color: var(--art-tide); }
+    .art-rule strong { display: block; margin-top: 22px; font-size: 18px; }
+    .art-rule p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .showcase { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 28px; }
+    .version { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .version img { width: 100%; object-fit: cover; object-position: top; border-radius: 12px; }
+    .version.desktop img { aspect-ratio: 1.35; }
+    .version.mobile img { aspect-ratio: 390 / 844; }
+    .version figcaption { padding: 18px 4px 4px; }
+    .version strong { display: block; font-size: 19px; }
+    .version span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .demo-note { margin-top: 22px; padding: 18px; border-radius: 14px; background: #eedfd3; color: #714c39; font-size: 14px; line-height: 1.55; }
+
+    .admin-demo { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; padding: 60px; border-radius: 26px; background: var(--art-ink); color: white; }
+    .admin-demo h2 { font-size: clamp(40px, 4.5vw, 62px); }
+    .admin-demo p { color: #c9c2bd; line-height: 1.6; }
+    .admin-panel { padding: 28px; background: var(--art-paper); color: var(--art-ink); border-radius: 16px; }
+    .admin-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .admin-top strong { font-size: 15px; }
+    .add { padding: 9px 11px; border-radius: 6px; background: var(--art-tide); color: white; font-size: 11px; }
+    .admin-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 13px; align-items: center; padding: 12px 0; border-top: 1px solid #d9cfc3; }
+    .thumb { width: 52px; height: 45px; background: linear-gradient(#c5d2d0 0 46%, #8a6d5e 47% 61%, #3f7478 62%); }
+    .admin-row strong { display: block; font-size: 12px; }
+    .admin-row span { color: #766e67; font-size: 10px; }
+    .admin-status { padding: 6px 8px; border-radius: 999px; background: #dce9e8; color: var(--art-tide); font-size: 9px; text-transform: uppercase; }
+
+    .architecture { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .architecture-step { min-height: 180px; padding: 22px; border-radius: 16px; background: var(--art-wall); color: var(--art-ink); }
+    .architecture-step .mono { color: var(--art-clay); }
+    .architecture-step strong { display: block; margin-top: 48px; font-size: 17px; line-height: 1.38; }
+
+    .result { margin-top: 100px; padding: 70px; border-radius: 28px; background: #e5efef; }
+    .result-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+    .result li { padding-bottom: 16px; border-bottom: 1px solid #c5dada; font-size: 17px; line-height: 1.48; }
+    .result-note { margin-top: 32px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .cta { padding: 100px 0 20px; text-align: center; }
+    .cta h2 { max-width: 820px; margin: 0 auto; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 34px; padding: 0 26px; border-radius: 12px; background: var(--brand); color: white; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .shell { padding: 0 20px 64px; }
+      .hero, .problem-grid, .section-head, .visual-head, .result-grid, .admin-demo { grid-template-columns: 1fr; gap: 36px; }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .problem { margin: 0 -20px; padding: 70px 20px; }
+      .direct-path { grid-template-columns: 1fr 1fr; }
+      .audiences { grid-template-columns: 1fr; }
+      .showcase { grid-template-columns: 1fr minmax(220px, 42%); }
+      .architecture { grid-template-columns: 1fr 1fr; }
+      .visual-lab { padding: 42px 28px; }
+      .admin-demo { padding: 42px 28px; }
+      .result { padding: 38px 28px; }
+    }
+    @media (max-width: 620px) {
+      .header { height: 86px; }
+      .back, .brand-lockup small { display: none; }
+      .brand-lockup strong { font-size: 14px; }
+      .hero { padding-top: 56px; }
+      h1 { font-size: clamp(48px, 15vw, 63px); }
+      .direct-path, .references, .type-pair, .art-demo, .showcase, .architecture { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+      .gallery-wall { min-height: 340px; padding: 34px; }
+      .version.mobile { width: min(100%, 310px); margin-inline: auto; }
+      .visual-lab { margin-inline: -4px; padding: 34px 20px; }
+      .admin-demo { margin-inline: -4px; padding: 34px 20px; }
+      .admin-panel { padding: 18px; }
+      .admin-row { grid-template-columns: 46px 1fr; }
+      .admin-status { grid-column: 2; width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand-lockup" href="homepage-preview.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>СТАРТОВАЯ / ПЛОЩАДКА</strong><small>Сайты для малого бизнеса</small></span>
+      </a>
+      <a class="back" href="homepage-preview.html#cases">← Все кейсы</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="mono label">Кейс 04 / исследование · UI · Angular frontend</div>
+        <h1>Персональный сайт художницы</h1>
+        <p>Личная онлайн-галерея для петербургской художницы-пейзажиста: доступные работы, прямой контакт, заказы и простое самостоятельное обновление каталога.</p>
+        <div class="meta">
+          <span>Роль: аудитория, позиционирование, структура, контент, дизайн и frontend</span>
+          <span>Стек: Angular 20 · TypeScript · SCSS · frontend-only</span>
+        </div>
+        <div class="status">В разработке · картины и сведения пока демонстрационные</div>
+      </div>
+      <figure class="hero-visual">
+        <img src="case-artist-assets/current/home-desktop.png" alt="Текущая Angular-версия персонального сайта художницы">
+        <figcaption class="mono caption">Angular frontend / desktop</figcaption>
+      </figure>
+    </section>
+
+    <section class="problem">
+      <div class="problem-grid">
+        <div><div class="mono label">Задача</div><h2>Создать прямой путь от картины к автору</h2></div>
+        <div class="problem-copy">Работы продаются через агентов, и художница не контролирует их подачу и конечную стоимость. <span>Собственный сайт должен стать спокойной личной галереей, а не ценовым спором с посредниками.</span></div>
+      </div>
+      <div class="direct-path">
+        <div class="direct-step"><div class="mono">01</div><strong>Вижу работу</strong></div>
+        <div class="direct-step"><div class="mono">02</div><strong>Узнаю цену и размер</strong></div>
+        <div class="direct-step"><div class="mono">03</div><strong>Знакомлюсь с автором</strong></div>
+        <div class="direct-step"><div class="mono">04</div><strong>Понимаю покупку и доставку</strong></div>
+        <div class="direct-step"><div class="mono">05</div><strong>Обращаюсь напрямую</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Гипотезы аудитории</div><h2>Кому нужен такой сайт</h2></div>
+        <div>
+          <p>Это кабинетное исследование и proto-personas. До запуска нужно проверить, какие сведения действительно помогают выбрать оригинальную картину стоимостью от 20 000 ₽.</p>
+          <div class="hypothesis">Главная гипотеза: посетителю важно не «разбираться в искусстве», а без неловкости увидеть цену, представить масштаб работы и понять, как безопасно приобрести её у автора.</div>
+        </div>
+      </div>
+      <div class="audiences">
+        <article class="audience"><div class="mono">01 / для дома</div><h3>Первая оригинальная картина</h3><p>Ищет не массовый декор, но ещё не считает себя коллекционером.</p><ul><li>хочет видеть цену сразу;</li><li>сомневается в размере;</li><li>проверяет доставку и подлинность.</li></ul></article>
+        <article class="audience"><div class="mono">02 / на заказ</div><h3>Важное место или воспоминание</h3><p>Хочет сохранить в живописи дом, берег, дорогу или место путешествия.</p><ul><li>показывает фотографии;</li><li>ищет близкую манеру;</li><li>хочет знать этапы и границы правок.</li></ul></article>
+        <article class="audience"><div class="mono">03 / пространство</div><h3>Дизайнер или небольшой бизнес</h3><p>Подбирает одну работу или серию для интерьера, кабинета, гостиницы или ресторана.</p><ul><li>фильтрует по размеру;</li><li>проверяет наличие;</li><li>может запросить подборку.</li></ul></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Референсы</div><h2>Что изучалось перед концепцией</h2></div>
+        <p>Выбраны сайты независимых художников, которые совмещают авторское представление, готовые работы и прямое обращение. Важны не внешние эффекты, а прозрачность выбора.</p>
+      </div>
+      <div class="references">
+        <article class="reference"><div class="mono">01 / прямая покупка</div><h3>Елена Петрова</h3><p>Работы в наличии и на заказ, примерка в интерьере, доставка и прямой контакт с художницей.</p><a href="https://sunny-art.store/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">02 / статус</div><h3>Юлия Белоусова</h3><p>Профессиональный статус, образование, выставки и жанровая структура галереи.</p><a href="https://belousova-art.ru/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">03 / коллекции</div><h3>Matthew Cordwell</h3><p>Пейзажи связаны с поездками, светом и натурой; готовые оригиналы и заказ разведены в разные сценарии.</p><a href="https://www.matthewcordwell.com/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">04 / заказ</div><h3>Jane Schmidt</h3><p>Запрос начинается с фотографии, размера и задачи пространства — полезный ориентир для формы заказа.</p><a href="https://www.janeschmidt.com/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="visual-lab">
+        <div class="visual-head">
+          <div><div class="mono label">Визуальная система</div><h2>Тихая галерея с нотой импрессионизма</h2></div>
+          <p>Интерфейс остаётся нейтральным, чтобы не спорить с разнообразными картинами. Полноэкранный пейзаж вместо двух колонок, фактура бумаги и мягкие следы кисти создают самостоятельный характер, но не применяются к фотографиям реальных работ.</p>
+        </div>
+        <div class="swatches" aria-label="Цветовая палитра">
+          <div class="swatch paper"><span>Бумага</span><strong>#F6F0E7</strong></div>
+          <div class="swatch wall"><span>Подложка</span><strong>#E4D8CA</strong></div>
+          <div class="swatch ink"><span>Графит</span><strong>#2D2825</strong></div>
+          <div class="swatch umber"><span>Умбра</span><strong>#574137</strong></div>
+          <div class="swatch tide"><span>Морская волна</span><strong>#2F6C73</strong></div>
+          <div class="swatch clay"><span>Терракота</span><strong>#A66346</strong></div>
+        </div>
+        <div class="type-pair">
+          <div class="type-card"><div class="mono">Prata / характер</div><div class="prata-sample">Места, к которым хочется возвращаться</div></div>
+          <div class="type-card"><div class="mono">Manrope / ясность</div><div class="manrope-sample">Название, размер, материал, цена, наличие, доставка и кнопка прямого обращения.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Система изображений</div><h2>Картины не нужно обрезать вручную</h2></div>
+        <p>Горизонтальные, вертикальные и квадратные работы помещаются на одну песочную «стену галереи». Сайт сохраняет исходное соотношение сторон и показывает все края.</p>
+      </div>
+      <div class="art-demo">
+        <div class="gallery-wall"><div class="demo-painting" aria-label="Демонстрационная пейзажная композиция"></div></div>
+        <div class="art-principles">
+          <div class="art-rule"><div class="mono">01 / без обрезки</div><strong>Object-fit: contain</strong><p>Картина всегда видна целиком независимо от пропорций.</p></div>
+          <div class="art-rule"><div class="mono">02 / единый фон</div><strong>Песочная подложка</strong><p>Разные фотографии собираются в спокойный каталог.</p></div>
+          <div class="art-rule"><div class="mono">03 / минимум действий</div><strong>Один хороший снимок</strong><p>Юлия загружает работу, а сайт создаёт веб-размеры автоматически.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Текущий frontend</div><h2>Главная уже работает на Angular</h2></div>
+        <p>Адаптивная страница собрана из самостоятельных компонентов. Пока используются локальные демонстрационные данные; после получения материалов они будут заменены реальными работами без изменения логики и подложек.</p>
+      </div>
+      <div class="showcase">
+        <figure class="version desktop"><img src="case-artist-assets/current/home-desktop.png" alt="Desktop-версия Angular-сайта художницы"><figcaption><strong>Desktop-версия</strong><span>Angular-компоненты: галерея, история, заказ, автор и будущая админка.</span></figcaption></figure>
+        <figure class="version mobile"><img src="case-artist-assets/current/home-mobile.png" alt="Мобильная версия Angular-сайта художницы"><figcaption><strong>Mobile-версия</strong><span>Картины сохраняют пропорции, а заголовки и сценарии перестраиваются под телефон.</span></figcaption></figure>
+      </div>
+      <div class="demo-note">Текущая версия работает без базы данных и backend. Все названия, изображения, размеры и цены демонстрационные. Членство, образование, выставки, условия заказа и доставки будут опубликованы только после подтверждения.</div>
+    </section>
+
+    <section class="section">
+      <div class="admin-demo">
+        <div><div class="mono label">Простая админка</div><h2>Добавить работу за несколько минут</h2><p>Основная форма содержит только фотографию, название, год, размер, материал, цену и статус. Проданная работа переносится в архив, а не исчезает из портфолио.</p></div>
+        <div class="admin-panel">
+          <div class="admin-top"><strong>Работы · 18</strong><span class="add">+ Добавить работу</span></div>
+          <div class="admin-row"><div class="thumb"></div><div><strong>Свет над долиной</strong><span>50 × 70 см · цена</span></div><div class="admin-status">в наличии</div></div>
+          <div class="admin-row"><div class="thumb"></div><div><strong>Тёплый вечер</strong><span>60 × 60 см · цена</span></div><div class="admin-status">резерв</div></div>
+          <div class="admin-row"><div class="thumb"></div><div><strong>Дорога к морю</strong><span>40 × 60 см · продана</span></div><div class="admin-status">архив</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Архитектура</div><h2>От знакомства до прямого обращения</h2></div>
+        <p>Главная знакомит с манерой художницы, каталог помогает выбрать, карточка снимает практические сомнения, а заказ начинается с фотографии и истории места.</p>
+      </div>
+      <div class="architecture">
+        <div class="architecture-step"><div class="mono">01</div><strong>Главная и актуальные работы</strong></div>
+        <div class="architecture-step"><div class="mono">02</div><strong>Каталог и карточка картины</strong></div>
+        <div class="architecture-step"><div class="mono">03</div><strong>Картина на заказ</strong></div>
+        <div class="architecture-step"><div class="mono">04</div><strong>Автор, доставка и контакты</strong></div>
+      </div>
+    </section>
+
+    <section class="result">
+      <div class="result-grid">
+        <div><div class="mono label">Статус</div><h2>Система найдена, содержание ещё собирается</h2></div>
+        <ul>
+          <li>Сформулирована задача прямых продаж без конфликта с агентами.</li>
+          <li>Подготовлены три гипотезы аудитории и два основных сценария.</li>
+          <li>Создана самостоятельная палитра без повторения зелёных кейсов.</li>
+          <li>Спроектирована нейтральная подложка для картин любых пропорций.</li>
+          <li>Главная страница реализована на Angular 20, TypeScript и SCSS.</li>
+          <li>Проверены production-сборка, desktop- и mobile-версии.</li>
+          <li>Описана простая административная панель.</li>
+        </ul>
+      </div>
+      <div class="result-note">До запуска нужны интервью, реальные картины, подтверждённые документы, правила заказа и доставки, проверка загрузки самой художницей и разрешение на публикацию материалов.</div>
+    </section>
+
+    <section class="cta">
+      <div class="mono label">Кейс будет дополняться по мере работы</div>
+      <h2>Вернуться к другим проектам</h2>
+      <a class="button" href="homepage-preview.html#cases">Все кейсы</a>
+    </section>
+  </main>
+</body>
+</html>

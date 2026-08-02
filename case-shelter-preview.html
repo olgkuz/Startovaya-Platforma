@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс Shelter — Стартовая / Площадка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f4ec;
+      --surface: #fff;
+      --ink: #17202a;
+      --muted: #626b78;
+      --brand: #2447d8;
+      --primary: #237f76;
+      --primary-soft: #e4f2ef;
+      --signal: #f08b24;
+      --signal-soft: #fff0df;
+      --line: #dcd8cf;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Onest, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 56px 96px; }
+    .header { height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-mark { position: relative; width: 38px; height: 38px; flex: none; }
+    .brand-mark::before { content: ""; position: absolute; width: 9px; height: 9px; left: 3px; top: 2px; border-radius: 50%; background: #f06449; }
+    .brand-mark::after { content: ""; position: absolute; width: 28px; height: 18px; left: 7px; top: 17px; border-left: 4px solid var(--brand); border-bottom: 4px solid var(--brand); }
+    .brand-lockup strong { display: block; font-size: 18px; letter-spacing: -.035em; }
+    .brand-lockup small { color: var(--muted); font-size: 11px; }
+    .back { font-size: 14px; text-underline-offset: 4px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .label { color: var(--primary); margin-bottom: 22px; }
+
+    .hero { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; padding: 76px 0 88px; }
+    h1 { margin: 0; font-size: clamp(72px, 8vw, 118px); line-height: .92; letter-spacing: -.06em; font-weight: 600; }
+    .hero p { max-width: 580px; margin: 30px 0 0; color: #3f4853; font-size: 19px; line-height: 1.58; }
+    .meta { margin-top: 32px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+    .status { display: inline-flex; width: fit-content; margin-top: 24px; padding: 9px 13px; border-radius: 999px; background: var(--signal-soft); color: #9a4d00; font-size: 13px; font-weight: 600; }
+    .hero-visual { position: relative; padding: 20px 20px 52px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; transform: rotate(1deg); box-shadow: 0 22px 60px rgba(23,32,42,.1); }
+    .hero-visual img { width: 100%; aspect-ratio: 1.22; object-fit: cover; object-position: top; border-radius: 14px; }
+    .caption { position: absolute; bottom: 18px; left: 22px; color: var(--muted); }
+
+    .problem { margin: 0 -56px; padding: 92px 56px; background: var(--ink); color: white; }
+    .problem-grid, .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    h2 { margin: 0; font-size: clamp(42px, 5vw, 70px); line-height: 1.02; letter-spacing: -.048em; font-weight: 600; }
+    .problem-copy { font-size: 24px; line-height: 1.45; max-width: 720px; }
+    .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .flow-card { min-height: 150px; padding: 22px; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; }
+    .flow-card .mono { color: #91ddd5; }
+    .flow-card strong { display: block; margin-top: 28px; font-size: 17px; line-height: 1.35; }
+
+    .section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 56px; }
+    .section-head p { margin: 0; max-width: 700px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .audience { min-height: 250px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .audience .mono { color: var(--primary); }
+    .audience h3 { margin: 42px 0 12px; font-size: 23px; }
+    .audience p { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .focus { display: grid; grid-template-columns: .55fr 1.45fr; gap: 80px; align-items: start; }
+    .focus-number { color: var(--primary); font-size: clamp(110px, 14vw, 190px); line-height: .75; letter-spacing: -.08em; font-weight: 600; }
+    .focus blockquote { margin: 0; max-width: 800px; font-size: 38px; line-height: 1.23; letter-spacing: -.03em; }
+    .focus p { color: var(--muted); line-height: 1.65; }
+
+    .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .journey-step { position: relative; min-height: 160px; padding: 20px; background: var(--primary-soft); border-radius: 16px; }
+    .journey-step .mono { color: var(--primary); }
+    .journey-step strong { display: block; margin-top: 48px; font-size: 17px; line-height: 1.35; }
+
+    .product-showcase { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 28px; }
+    .version { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .version img { width: 100%; object-fit: cover; object-position: top; border-radius: 12px; }
+    .version.desktop img { aspect-ratio: 1.35; }
+    .version.mobile img { aspect-ratio: 390 / 844; }
+    .version figcaption { padding: 18px 4px 4px; }
+    .version strong { display: block; font-size: 19px; }
+    .version span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+    .feature { display: grid; grid-template-columns: .72fr 1.28fr; gap: 60px; align-items: start; }
+    .feature-copy { position: sticky; top: 30px; }
+    .feature-copy p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .feature-copy ul { padding: 0; margin: 30px 0 0; list-style: none; display: grid; gap: 14px; }
+    .feature-copy li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .feature-image { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .feature-image img { width: 100%; border-radius: 12px; }
+    .demo-note { margin-top: 18px; padding: 16px; background: var(--signal-soft); border-radius: 12px; color: #7a4c1f; font-size: 13px; line-height: 1.5; }
+
+    .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .decision-card { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .decision-card img { width: 100%; aspect-ratio: 1.38; object-fit: cover; object-position: top; border-radius: 12px; }
+    .decision-card figcaption { padding: 18px 4px 4px; }
+    .decision-card strong { display: block; font-size: 20px; }
+    .decision-card span { display: block; margin-top: 7px; color: var(--muted); font-size: 14px; }
+
+    .admin { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; padding: 72px; background: var(--primary-soft); border-radius: 28px; }
+    .admin h2 { font-size: clamp(40px, 4.5vw, 64px); }
+    .admin p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .admin-list { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .admin-list li { padding-bottom: 12px; border-bottom: 1px solid #b9dcd7; }
+    .admin-status { padding: 26px; background: var(--surface); border: 1px solid #b9dcd7; border-radius: 18px; }
+    .admin-status strong { display: block; margin: 16px 0 10px; font-size: 22px; }
+    .admin-status p { margin: 0; font-size: 14px; }
+
+    .result { margin-top: 100px; padding: 70px; background: #e8edff; border-radius: 28px; }
+    .result-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+    .result li { padding-bottom: 18px; border-bottom: 1px solid #cbd4f7; font-size: 17px; line-height: 1.5; }
+    .result-note { margin-top: 34px; color: var(--muted); font-size: 13px; }
+
+    .cta { padding: 100px 0 20px; text-align: center; }
+    .cta h2 { max-width: 800px; margin: 0 auto; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 34px; padding: 0 26px; border-radius: 12px; background: var(--brand); color: white; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .shell { padding: 0 20px 64px; }
+      .hero, .problem-grid, .section-head, .focus, .feature, .admin, .result-grid { grid-template-columns: 1fr; gap: 36px; }
+      .problem { margin: 0 -20px; padding: 70px 20px; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .audiences { grid-template-columns: 1fr; }
+      .journey { grid-template-columns: 1fr 1fr; }
+      .product-showcase { grid-template-columns: 1fr minmax(220px, 42%); }
+      .admin { padding: 42px 28px; }
+      .result { padding: 34px 24px; }
+    }
+    @media (max-width: 620px) {
+      .header { height: 86px; }
+      .brand-lockup small { display: none; }
+      .brand-lockup strong { font-size: 14px; }
+      .hero { padding-top: 56px; }
+      h1 { font-size: clamp(62px, 22vw, 88px); }
+      .flow, .journey, .product-showcase, .decision-grid { grid-template-columns: 1fr; }
+      .version.mobile { width: min(100%, 310px); margin-inline: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand-lockup" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>СТАРТОВАЯ / ПЛОЩАДКА</strong><small>Сайты для малого бизнеса</small></span>
+      </a>
+      <a class="back" href="#">← Все кейсы</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="mono label">Кейс 02 / UX · UI · Angular</div>
+        <h1>Shelter</h1>
+        <p>Концепт цифрового сервиса, который помогает познакомиться с питомцами и перейти от эмоционального отклика к ответственному решению.</p>
+        <div class="meta">
+          <span>Роль: сценарии, структура, контент-модель, дизайн и разработка</span>
+          <span>Период: 2025–2026</span>
+        </div>
+        <div class="status">Концепт · локальный прототип</div>
+      </div>
+      <figure class="hero-visual">
+        <img src="case-shelter-assets/current/home-desktop.png" alt="Главная страница концепта Shelter">
+        <figcaption class="mono caption">Текущая версия / desktop</figcaption>
+      </figure>
+    </section>
+
+    <section class="problem">
+      <div class="problem-grid">
+        <div><div class="mono label">Задача</div><h2>Собрать разные способы помощи в одном сервисе</h2></div>
+        <div class="problem-copy">Потенциальному владельцу нужен понятный путь к питомцу, человеку в экстренной ситуации — быстрый SOS, а волонтёру — способ поддерживать информацию в актуальном состоянии.</div>
+      </div>
+      <div class="flow">
+        <div class="flow-card"><div class="mono">01</div><strong>Питомцы и их статусы должны быть заметны</strong></div>
+        <div class="flow-card"><div class="mono">02</div><strong>Условия передачи нужно объяснить заранее</strong></div>
+        <div class="flow-card"><div class="mono">03</div><strong>SOS не должен теряться в навигации</strong></div>
+        <div class="flow-card"><div class="mono">04</div><strong>Контент должен обновляться без правок кода</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Пользователи</div><h2>Три роли — три разных маршрута</h2></div>
+        <p>Поскольку проект не привязан к конкретному приюту, аудитория сформулирована как продуктовая гипотеза. Перед реальным запуском эти сценарии нужно проверить с волонтёрами и будущими владельцами.</p>
+      </div>
+      <div class="audiences">
+        <article class="audience"><div class="mono">01 / будущий владелец</div><h3>Ищет питомца</h3><p>Сравнивает характер, здоровье и особенности ухода, затем заполняет анкету.</p></article>
+        <article class="audience"><div class="mono">02 / помощник</div><h3>Сообщает или помогает</h3><p>Использует SOS, отправляет объявление или ищет другой способ поддержать приют.</p></article>
+        <article class="audience"><div class="mono">03 / волонтёр</div><h3>Обновляет информацию</h3><p>Добавляет питомцев и статьи, проверяет объявления и следит за актуальностью статусов.</p></article>
+      </div>
+    </section>
+
+    <section class="section focus">
+      <div class="focus-number">01</div>
+      <div>
+        <div class="mono label">Продуктовый фокус</div>
+        <blockquote>Главный результат визита — не нажатие кнопки, а начало ответственного знакомства.</blockquote>
+        <p>Карточка показывает не только фотографию, но и характер, состояние здоровья и особенности ухода. После неё пользователь переходит к подробной анкете, а не к мгновенному обещанию передачи животного.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Основной маршрут</div><h2>От знакомства до анкеты</h2></div>
+        <p>Сценарий сохраняет эмоциональную связь с фотографией, но постепенно добавляет информацию, необходимую для осознанного решения.</p>
+      </div>
+      <div class="journey">
+        <div class="journey-step"><div class="mono">01</div><strong>Каталог питомцев</strong></div>
+        <div class="journey-step"><div class="mono">02</div><strong>Подробная карточка</strong></div>
+        <div class="journey-step"><div class="mono">03</div><strong>Здоровье и характер</strong></div>
+        <div class="journey-step"><div class="mono">04</div><strong>Анкета владельца</strong></div>
+        <div class="journey-step"><div class="mono">05</div><strong>Личное знакомство</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Интерфейс</div><h2>Спокойная система с заметным SOS</h2></div>
+        <p>Тёплый фон и мягкие формы поддерживают эмоциональную тему. Бирюзовый отвечает за обычные действия, а оранжевый выделяет срочную помощь и ключевые переходы.</p>
+      </div>
+      <div class="product-showcase">
+        <figure class="version desktop"><img src="case-shelter-assets/current/home-desktop.png" alt="Главная Shelter на компьютере"><figcaption><strong>Desktop-версия</strong><span>Главная, приоритетные питомцы и быстрый SOS</span></figcaption></figure>
+        <figure class="version mobile"><img src="case-shelter-assets/current/home-mobile.png" alt="Главная Shelter на смартфоне"><figcaption><strong>Mobile-версия</strong><span>Основные действия на узком экране</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section feature">
+      <div class="feature-copy">
+        <div class="mono label">Каталог</div>
+        <h2>Статус питомца виден до открытия карточки</h2>
+        <p>Каталог сортирует приоритетные записи, поддерживает поиск по кличке и ведёт к подробной информации о животном.</p>
+        <ul>
+          <li>20 демонстрационных карточек</li>
+          <li>Поиск по кличке</li>
+          <li>Статусы пристройства</li>
+          <li>Возраст и пол</li>
+          <li>Приоритет «Срочно нужен дом»</li>
+        </ul>
+        <div class="demo-note">Фотографии и данные в текущем прототипе демонстрационные. Перед публикацией их необходимо заменить материалами реального приюта.</div>
+      </div>
+      <figure class="feature-image"><img src="case-shelter-assets/current/pets-desktop.png" alt="Каталог питомцев Shelter"></figure>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Главная функция</div><h2>Решение начинается с подробной анкеты</h2></div>
+        <p>Вместо короткой заявки интерфейс заранее собирает информацию о семье, других животных, уходе, питании и действиях в случае болезни.</p>
+      </div>
+      <div class="decision-grid">
+        <figure class="decision-card"><img src="case-shelter-assets/current/pet-desktop.png" alt="Карточка питомца Shelter"><figcaption><strong>Карточка питомца</strong><span>Характеристики, здоровье, статус и фотографии</span></figcaption></figure>
+        <figure class="decision-card"><img src="case-shelter-assets/current/adoption-desktop.png" alt="Анкета будущего владельца"><figcaption><strong>Анкета будущего владельца</strong><span>Вопросы, которые помогают подготовить разговор с волонтёром</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="admin">
+        <div>
+          <div class="mono label">Управление контентом</div>
+          <h2>Один интерфейс для повседневной работы</h2>
+          <p>Административная часть разделена по типам контента и повторяет реальные задачи волонтёра.</p>
+          <ul class="admin-list">
+            <li>Добавление питомцев и фотографий</li>
+            <li>Публикация ветеринарных статей</li>
+            <li>Создание и модерация объявлений</li>
+          </ul>
+        </div>
+        <aside class="admin-status">
+          <div class="mono">Статус реализации</div>
+          <strong>Интерфейс готов как прототип</strong>
+          <p>Серверная интеграция завершена не для всех операций. В кейсе это показано как направление развития, а не production-CMS.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="result">
+      <div class="result-grid">
+        <div><div class="mono label">Результат</div><h2>Проверяемый прототип без выдуманного запуска</h2></div>
+        <ul>
+          <li>Собрана структура сервиса с несколькими пользовательскими ролями.</li>
+          <li>Работают каталог, поиск и подробные карточки питомцев.</li>
+          <li>Создан путь от выбора животного до анкеты будущего владельца.</li>
+          <li>Предусмотрены SOS, объявления и полезные материалы.</li>
+          <li>Разработан прототип административного интерфейса.</li>
+          <li>Основные страницы адаптируются под разные экраны.</li>
+        </ul>
+      </div>
+      <div class="result-note">До публикации нужно заменить демонстрационный контент, завершить серверные операции, подключить реальную отправку форм и провести пользовательское тестирование.</div>
+    </section>
+
+    <section class="cta">
+      <div class="mono label">Следующий проект может начаться с короткого сообщения</div>
+      <h2>Нужен сайт для вашего проекта?</h2>
+      <a class="button" href="#">Нужен сайт</a>
+    </section>
+  </main>
+</body>
+</html>

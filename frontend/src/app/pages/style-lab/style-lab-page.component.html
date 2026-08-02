@@ -1,0 +1,242 @@
+<div class="container">
+  <app-site-header />
+
+  <main class="style-lab-page">
+    <section class="lab-intro" aria-labelledby="style-lab-title">
+      <div>
+        <div class="eyebrow">Конструктор настроения</div>
+        <h1 id="style-lab-title">Примерьте стиль будущего сайта</h1>
+      </div>
+      <div class="lab-intro-copy">
+        <p>
+          Выберите нишу, цвета, шрифты и композицию. Это не готовый шаблон, а быстрый способ
+          понять, какое визуальное направление вам ближе.
+        </p>
+        <span class="lab-hint">Все изменения сразу видны на первом экране ↓</span>
+      </div>
+    </section>
+
+    <section class="lab-workspace" aria-label="Интерактивный конструктор первого экрана">
+      <aside class="lab-controls" aria-label="Параметры оформления">
+        <fieldset>
+          <legend><span>01</span> Ниша</legend>
+          <div class="choice-grid niche-grid">
+            @for (niche of niches; track niche.id) {
+              <button
+                type="button"
+                class="choice"
+                [class.active]="selectedNicheId() === niche.id"
+                [attr.aria-pressed]="selectedNicheId() === niche.id"
+                (click)="selectNiche(niche.id)"
+              >
+                <i aria-hidden="true"></i>
+                {{ niche.label }}
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> Цветовая палитра</legend>
+          <div class="palette-grid">
+            @for (palette of palettes; track palette.id) {
+              <button
+                type="button"
+                class="palette-choice"
+                [class.active]="selectedPaletteId() === palette.id"
+                [attr.aria-pressed]="selectedPaletteId() === palette.id"
+                (click)="selectPalette(palette.id)"
+              >
+                <span class="swatches" aria-hidden="true">
+                  @for (color of palette.colors; track color) {
+                    <i [style.background]="color"></i>
+                  }
+                </span>
+                <strong>{{ palette.label }}</strong>
+                <small>{{ palette.note }}</small>
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> Пара шрифтов</legend>
+          <div class="font-grid">
+            @for (font of fonts; track font.id) {
+              <button
+                type="button"
+                class="font-choice"
+                [class.active]="selectedFontId() === font.id"
+                [attr.aria-pressed]="selectedFontId() === font.id"
+                (click)="selectFont(font.id)"
+              >
+                <span
+                  class="font-sample"
+                  [class.sample-modern]="font.id === 'modern'"
+                  [class.sample-editorial]="font.id === 'editorial'"
+                  [class.sample-human]="font.id === 'human'"
+                  >Aa</span
+                >
+                <span>
+                  <strong>{{ font.label }}</strong>
+                  <small>{{ font.note }}</small>
+                </span>
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span> Композиция</legend>
+          <div class="layout-row">
+            <div>
+              <small>Заголовок</small>
+              <div class="segmented">
+                <button
+                  type="button"
+                  [class.active]="textPosition() === 'left'"
+                  (click)="setTextPosition('left')"
+                >
+                  Слева
+                </button>
+                <button
+                  type="button"
+                  [class.active]="textPosition() === 'center'"
+                  (click)="setTextPosition('center')"
+                >
+                  По центру
+                </button>
+              </div>
+            </div>
+            <div>
+              <small>Меню</small>
+              <div class="segmented">
+                <button
+                  type="button"
+                  [class.active]="menuPosition() === 'center'"
+                  (click)="setMenuPosition('center')"
+                >
+                  По центру
+                </button>
+                <button
+                  type="button"
+                  [class.active]="menuPosition() === 'right'"
+                  (click)="setMenuPosition('right')"
+                >
+                  Справа
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="image-mode">
+            <small>Изображение</small>
+            <div class="segmented segmented-wide">
+              <button
+                type="button"
+                [class.active]="imageMode() === 'none'"
+                (click)="setImageMode('none')"
+              >
+                Без него
+              </button>
+              <button
+                type="button"
+                [class.active]="imageMode() === 'side'"
+                (click)="setImageMode('side')"
+              >
+                Справа
+              </button>
+              <button
+                type="button"
+                [class.active]="imageMode() === 'background'"
+                (click)="setImageMode('background')"
+              >
+                На фоне
+              </button>
+            </div>
+          </div>
+        </fieldset>
+      </aside>
+
+      <div class="preview-column">
+        <div class="preview-topline">
+          <span class="mono">живой предпросмотр</span>
+          <span>Первый экран · desktop</span>
+        </div>
+
+        <article
+          class="site-preview"
+          [class.text-center]="textPosition() === 'center'"
+          [class.menu-center]="menuPosition() === 'center'"
+          [class.image-none]="imageMode() === 'none'"
+          [class.image-side]="imageMode() === 'side'"
+          [class.image-background]="imageMode() === 'background'"
+          [class.font-modern]="selectedFontId() === 'modern'"
+          [class.font-editorial]="selectedFontId() === 'editorial'"
+          [class.font-human]="selectedFontId() === 'human'"
+          [attr.data-niche]="selectedNicheId()"
+          [style.--preview-bg]="selectedPalette().colors[0]"
+          [style.--preview-soft]="selectedPalette().colors[1]"
+          [style.--preview-accent]="selectedPalette().colors[2]"
+          [style.--preview-ink]="selectedPalette().colors[3]"
+        >
+          <header class="demo-header">
+            <a class="demo-logo" href="#preview" (click)="$event.preventDefault()">СЕВЕР / СТУДИЯ</a>
+            <nav aria-label="Навигация демонстрационного сайта">
+              <a href="#preview" (click)="$event.preventDefault()">О нас</a>
+              <a href="#preview" (click)="$event.preventDefault()">Услуги</a>
+              <a href="#preview" (click)="$event.preventDefault()">Контакты</a>
+            </nav>
+            <a class="demo-contact" href="#preview" (click)="$event.preventDefault()">Написать</a>
+          </header>
+
+          <div class="demo-main" id="preview">
+            <div class="demo-copy">
+              <span class="demo-eyebrow">{{ selectedNiche().eyebrow }}</span>
+              <h2>{{ selectedNiche().title }}</h2>
+              <p>{{ selectedNiche().description }}</p>
+              <a class="demo-button" href="#preview" (click)="$event.preventDefault()">
+                {{ selectedNiche().cta }}
+              </a>
+            </div>
+            @if (imageMode() !== 'none') {
+              <div class="demo-image" aria-hidden="true">
+                <span class="image-sun"></span>
+                <span class="image-shape image-shape-one"></span>
+                <span class="image-shape image-shape-two"></span>
+                <span class="image-grain"></span>
+              </div>
+            }
+          </div>
+        </article>
+
+        <div class="preview-summary">
+          <div>
+            <span class="mono">вы выбрали</span>
+            <strong>
+              {{ selectedNiche().label }} · {{ selectedPalette().label }} ·
+              {{ selectedFont().label }}
+            </strong>
+          </div>
+          <p>{{ selectedNiche().note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-outro">
+      <div>
+        <div class="eyebrow">Что дальше</div>
+        <h2>Выбор стиля — начало разговора, а не ограничение</h2>
+      </div>
+      <div>
+        <p>
+          В реальном проекте палитра, типографика и композиция уточняются после знакомства с
+          бизнесом, аудиторией и материалами. Можно сохранить понравившееся сочетание или просто
+          показать его на первой встрече.
+        </p>
+        <a class="button" href="/#contact">Хочу обсудить свой сайт</a>
+      </div>
+    </section>
+  </main>
+
+  <app-site-footer />
+</div>

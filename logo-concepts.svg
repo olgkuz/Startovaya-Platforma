@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="930" viewBox="0 0 1200 930" role="img" aria-labelledby="title desc">
+  <title id="title">Три концепции логотипа «Стартовая площадка»</title>
+  <desc id="desc">Светлый лист с вариантами Траектория, Площадка и Типографический.</desc>
+  <rect width="1200" height="930" fill="#F7F4EC"/>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Onest:wght@400;500;600;700&amp;display=swap");
+    .sans { font-family: Onest, "Segoe UI", Arial, sans-serif; fill: #17202A; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; fill: #626B78; }
+    .card { fill: #FFFFFF; stroke: #DCD8CF; stroke-width: 1; }
+    .word { font-size: 42px; font-weight: 650; letter-spacing: -1.6px; }
+    .descriptor { font-size: 17px; font-weight: 450; fill: #626B78; }
+    .label { font-size: 13px; font-weight: 500; letter-spacing: 1.5px; }
+  </style>
+
+  <text class="sans" x="40" y="54" font-size="26" font-weight="650">СТАРТОВАЯ ПЛОЩАДКА</text>
+  <text class="mono" x="40" y="80" font-size="12">ЛОГОТИПЫ / НАПРАВЛЕНИЕ 0.1</text>
+
+  <rect class="card" x="40" y="110" width="1120" height="230" rx="24"/>
+  <text class="mono label" x="72" y="146">A / ТРАЕКТОРИЯ</text>
+  <g transform="translate(88 170)">
+    <path d="M10 104H55V80C55 45 78 20 115 20H142" fill="none" stroke="#2447D8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="104" r="9" fill="#F06449"/>
+    <circle cx="142" cy="20" r="7" fill="#2447D8"/>
+  </g>
+  <text class="sans word" x="285" y="225">СТАРТОВАЯ</text>
+  <text class="sans word" x="285" y="272">ПЛОЩАДКА</text>
+  <text class="sans descriptor" x="286" y="304">Сайты для малого бизнеса — от идеи до запуска</text>
+
+  <rect class="card" x="40" y="365" width="1120" height="230" rx="24"/>
+  <text class="mono label" x="72" y="401">B / ПЛОЩАДКА</text>
+  <g transform="translate(88 427)">
+    <path d="M5 102H150M25 102V82H130V102" fill="none" stroke="#2447D8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 72V28" fill="none" stroke="#DCD8CF" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"/>
+    <circle cx="78" cy="20" r="10" fill="#F06449"/>
+  </g>
+  <text class="sans word" x="285" y="480">СТАРТОВАЯ</text>
+  <text class="sans word" x="285" y="527">ПЛОЩАДКА</text>
+  <text class="sans descriptor" x="286" y="559">Сайты для малого бизнеса — от идеи до запуска</text>
+
+  <rect class="card" x="40" y="620" width="1120" height="230" rx="24"/>
+  <text class="mono label" x="72" y="656">C / ТИПОГРАФИЧЕСКИЙ</text>
+  <g transform="translate(86 692)">
+    <circle cx="12" cy="45" r="9" fill="#F06449"/>
+    <path d="M12 63V104H150" fill="none" stroke="#2447D8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text class="sans" x="285" y="738" font-size="39" font-weight="650" letter-spacing="-1.5">СТАРТОВАЯ <tspan fill="#2447D8">/</tspan> ПЛОЩАДКА</text>
+  <text class="sans descriptor" x="286" y="778">Сайты для малого бизнеса</text>
+  <text class="mono" x="286" y="810" font-size="12" letter-spacing="1.2">ОТ ИДЕИ ДО ЗАПУСКА</text>
+
+  <text class="mono" x="40" y="897" font-size="12">ЦВЕТА: CANVAS #F7F4EC · INK #17202A · PRIMARY #2447D8 · SIGNAL #F06449</text>
+</svg>

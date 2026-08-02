@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кейс в разработке: адаптивный сайт частного психолога, поддерживающая фраза дня, пошаговая заявка и административная панель для работы с обращениями и посещениями.">
+  <title>Кейс сайта психолога — Стартовая / Площадка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f4ec;
+      --surface: #fff;
+      --ink: #17202a;
+      --muted: #626b78;
+      --brand: #2447d8;
+      --signal: #f06449;
+      --line: #dcd8cf;
+      --psy-ink: #26352d;
+      --psy-green: #3f5d4a;
+      --psy-green-2: #789078;
+      --psy-sage: #dce4d7;
+      --psy-cream: #f7f3e9;
+      --psy-paper: #fffdf8;
+      --psy-warm: #d9b69b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Onest, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 56px 96px; }
+    .header { height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-mark { position: relative; width: 38px; height: 38px; flex: none; }
+    .brand-mark::before { content: ""; position: absolute; width: 9px; height: 9px; left: 3px; top: 2px; border-radius: 50%; background: var(--signal); }
+    .brand-mark::after { content: ""; position: absolute; width: 28px; height: 18px; left: 7px; top: 17px; border-left: 4px solid var(--brand); border-bottom: 4px solid var(--brand); }
+    .brand-lockup strong { display: block; font-size: 18px; letter-spacing: -.035em; }
+    .brand-lockup small { color: var(--muted); font-size: 11px; }
+    .back { font-size: 14px; text-underline-offset: 4px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .label { margin-bottom: 22px; color: var(--psy-green); }
+
+    .hero { display: grid; grid-template-columns: .78fr 1.22fr; gap: 68px; align-items: center; padding: 76px 0 90px; }
+    .hero > *, .problem-grid > *, .section-head > *, .visual-lab-head > *, .result-grid > * { min-width: 0; }
+    h1 { margin: 0; max-width: 660px; font-size: clamp(62px, 7vw, 104px); line-height: .94; letter-spacing: -.058em; font-weight: 600; }
+    .hero p { max-width: 610px; margin: 30px 0 0; color: #3f4853; font-size: 19px; line-height: 1.58; }
+    .meta { margin-top: 30px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+    .status { display: inline-block; width: fit-content; max-width: 100%; margin-top: 24px; padding: 9px 13px; border-radius: 999px; background: #f4e5d8; color: #82502d; font-size: 13px; font-weight: 600; }
+    .hero-visual { position: relative; min-width: 0; margin: 0; padding: 20px 20px 52px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; transform: rotate(1deg); box-shadow: 0 22px 60px rgba(23,32,42,.1); }
+    .hero-visual img { width: 100%; aspect-ratio: 1.22; object-fit: cover; object-position: top; border-radius: 14px; }
+    .caption { position: absolute; left: 22px; bottom: 18px; color: var(--muted); }
+
+    .problem { margin: 0 -56px; padding: 92px 56px; background: var(--psy-ink); color: white; }
+    .problem-grid, .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    h2 { margin: 0; font-size: clamp(42px, 5vw, 70px); line-height: 1.02; letter-spacing: -.048em; font-weight: 600; }
+    .problem .label { color: #bed0c0; }
+    .problem-copy { max-width: 750px; font-size: 24px; line-height: 1.45; }
+    .problem-copy span { color: #b9c8bd; }
+    .trust-path { margin-top: 58px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .trust-step { min-height: 156px; padding: 21px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; }
+    .trust-step .mono { color: #b8d1bb; }
+    .trust-step strong { display: block; margin-top: 39px; font-size: 16px; line-height: 1.35; }
+
+    .section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 56px; }
+    .section-head p { margin: 0; max-width: 720px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .hypothesis { padding: 18px 20px; border-left: 4px solid var(--psy-warm); background: var(--psy-cream); color: #5d665f; font-size: 14px; line-height: 1.55; }
+
+    .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .audience { min-height: 310px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .audience .mono { color: var(--psy-green); }
+    .audience h3 { margin: 46px 0 13px; font-size: 24px; letter-spacing: -.02em; }
+    .audience p { margin: 0; color: var(--muted); line-height: 1.58; }
+    .audience ul { margin: 18px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    .references { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .reference { min-height: 310px; display: flex; flex-direction: column; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .reference .mono { color: var(--psy-green); }
+    .reference h3 { margin: 38px 0 12px; font-size: 25px; }
+    .reference p { margin: 0; color: var(--muted); line-height: 1.58; }
+    .reference a { width: fit-content; margin-top: auto; padding-top: 24px; font-size: 14px; font-weight: 600; text-underline-offset: 4px; }
+
+    .visual-lab { padding: 70px; border-radius: 28px; background: var(--psy-paper); border: 1px solid #e5e0d7; }
+    .visual-lab-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; margin-bottom: 52px; }
+    .visual-lab-head p { margin: 0; color: #667068; font-size: 17px; line-height: 1.65; }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .swatch { min-height: 154px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid rgba(38,53,45,.12); border-radius: 14px; }
+    .swatch span { font-size: 12px; }
+    .swatch strong { font-size: 13px; }
+    .swatch.ink { background: var(--psy-ink); color: white; }
+    .swatch.green { background: var(--psy-green); color: white; }
+    .swatch.sage { background: var(--psy-sage); }
+    .swatch.cream { background: var(--psy-cream); }
+    .swatch.paper { background: var(--psy-paper); }
+    .swatch.warm { background: var(--psy-warm); }
+    .swatch.green2 { background: var(--psy-green-2); color: white; }
+    .swatch.line { background: #d8ded3; }
+    .type-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 42px; }
+    .type-card { min-height: 250px; padding: 29px; border: 1px solid #dedbd3; border-radius: 18px; background: white; }
+    .type-card .mono { color: var(--psy-green); }
+    .lora-sample { margin-top: 45px; color: var(--psy-ink); font-family: Lora, Georgia, serif; font-size: 38px; line-height: 1.16; }
+    .onest-sample { margin-top: 45px; color: var(--psy-ink); font-size: 18px; line-height: 1.65; }
+
+    .showcase { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 28px; }
+    .version { margin: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .version img { width: 100%; object-fit: cover; object-position: top; border-radius: 12px; }
+    .version.desktop img { aspect-ratio: 1.35; }
+    .version.mobile img { aspect-ratio: 390 / 844; }
+    .version figcaption { padding: 18px 4px 4px; }
+    .version strong { display: block; font-size: 19px; }
+    .version span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .demo-note { margin-top: 22px; padding: 18px; border-radius: 14px; background: #f4e5d8; color: #714c32; font-size: 14px; line-height: 1.55; }
+
+    .service-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 42px; }
+    .service-step { min-height: 150px; padding: 21px; border: 1px solid #d4dbd1; border-radius: 16px; background: var(--psy-paper); }
+    .service-step .mono { color: var(--psy-green); }
+    .service-step strong { display: block; margin-top: 34px; color: var(--psy-ink); font-size: 15px; line-height: 1.4; }
+    .service-step span { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .product-screens { display: grid; grid-template-columns: .82fr 1.18fr; gap: 20px; }
+    .product-screen { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .product-screen img { width: 100%; aspect-ratio: 1.45; border-radius: 12px; object-fit: cover; object-position: top; }
+    .product-screen figcaption { padding: 18px 4px 5px; }
+    .product-screen strong { display: block; font-size: 18px; }
+    .product-screen span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+    .support-feature { padding: 62px; border-radius: 28px; background: var(--psy-sage); color: var(--psy-ink); }
+    .support-feature-head { display: grid; grid-template-columns: .82fr 1.18fr; gap: 70px; align-items: end; margin-bottom: 42px; }
+    .support-feature-head .label { margin-bottom: 18px; }
+    .support-feature-head p { margin: 0; color: #58685d; font-size: 17px; line-height: 1.65; }
+    .support-screens { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .support-screen { min-width: 0; margin: 0; padding: 14px; border: 1px solid rgba(38,53,45,.14); border-radius: 20px; background: var(--psy-paper); }
+    .support-screen img { width: 100%; aspect-ratio: 1.31; border-radius: 12px; object-fit: cover; object-position: center; }
+    .support-screen figcaption { padding: 17px 5px 4px; }
+    .support-screen strong { display: block; font-size: 18px; }
+    .support-screen span { display: block; margin-top: 6px; color: #657269; font-size: 13px; line-height: 1.5; }
+    .support-logic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .support-rule { min-height: 124px; padding: 18px; border: 1px solid rgba(38,53,45,.15); border-radius: 15px; background: rgba(255,253,248,.58); }
+    .support-rule .mono { color: var(--psy-green); }
+    .support-rule strong { display: block; margin-top: 24px; font-size: 14px; line-height: 1.45; }
+
+    .admin-showcase { display: grid; grid-template-columns: .68fr 1.32fr; gap: 48px; padding: 56px; border-radius: 28px; background: var(--psy-ink); color: white; }
+    .admin-showcase .label { color: #bdd0c0; }
+    .admin-showcase h2 { font-size: clamp(38px, 4.5vw, 62px); }
+    .admin-copy > p { color: #c5d0c7; font-size: 16px; line-height: 1.65; }
+    .admin-functions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+    .admin-function { min-height: 96px; padding: 16px; border: 1px solid rgba(255,255,255,.17); border-radius: 13px; }
+    .admin-function .mono { color: #bed0c0; }
+    .admin-function strong { display: block; margin-top: 14px; font-size: 13px; }
+    .admin-visual { min-width: 0; margin: 0; align-self: center; padding: 13px; border-radius: 18px; background: #f8f9f5; }
+    .admin-visual img { width: 100%; aspect-ratio: 1.44; border-radius: 10px; object-fit: cover; object-position: top; }
+    .admin-visual figcaption { padding: 13px 3px 2px; color: #647168; font-size: 12px; line-height: 1.45; }
+    .security-note { margin-top: 18px; padding: 16px 18px; border-left: 4px solid var(--psy-warm); background: rgba(255,255,255,.08); color: #d8e0da; font-size: 12px; line-height: 1.55; }
+
+    .architecture { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .architecture-step { min-height: 180px; padding: 22px; border-radius: 16px; background: var(--psy-sage); color: var(--psy-ink); }
+    .architecture-step .mono { color: var(--psy-green); }
+    .architecture-step strong { display: block; margin-top: 48px; font-size: 17px; line-height: 1.38; }
+
+    .result { margin-top: 100px; padding: 70px; border-radius: 28px; background: #e8edff; }
+    .result-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+    .result li { padding-bottom: 16px; border-bottom: 1px solid #cbd4f7; font-size: 17px; line-height: 1.48; }
+    .result-note { margin-top: 32px; color: var(--muted); font-size: 13px; }
+
+    .cta { padding: 100px 0 20px; text-align: center; }
+    .cta h2 { max-width: 820px; margin: 0 auto; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 34px; padding: 0 26px; border-radius: 12px; background: var(--brand); color: white; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .shell { padding: 0 20px 64px; }
+      .hero, .problem-grid, .section-head, .visual-lab-head, .result-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .problem { margin: 0 -20px; padding: 70px 20px; }
+      .trust-path { grid-template-columns: 1fr 1fr; }
+      .audiences { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: 1fr 1fr; }
+      .showcase { grid-template-columns: 1fr minmax(220px, 42%); }
+      .service-flow, .architecture { grid-template-columns: 1fr 1fr; }
+      .product-screens, .admin-showcase, .support-feature-head { grid-template-columns: 1fr; }
+      .admin-showcase { padding: 42px 28px; }
+      .support-feature { padding: 42px 28px; }
+      .visual-lab { padding: 42px 28px; }
+      .result { padding: 38px 28px; }
+    }
+    @media (max-width: 620px) {
+      .header { height: 86px; }
+      .back { display: none; }
+      .brand-lockup small { display: none; }
+      .brand-lockup strong { font-size: 14px; }
+      .hero { padding-top: 56px; }
+      h1 { font-size: clamp(50px, 15.5vw, 64px); }
+      .trust-path, .references, .type-pair, .showcase, .service-flow, .architecture, .admin-functions, .support-screens, .support-logic { grid-template-columns: 1fr; }
+      .version.mobile { width: min(100%, 310px); margin-inline: auto; }
+      .visual-lab { margin-inline: -4px; padding: 34px 20px; }
+      .admin-showcase { margin-inline: -4px; padding: 34px 20px; }
+      .support-feature { margin-inline: -4px; padding: 34px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand-lockup" href="homepage-preview.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>СТАРТОВАЯ / ПЛОЩАДКА</strong><small>Сайты для малого бизнеса</small></span>
+      </a>
+      <a class="back" href="homepage-preview.html#cases">← Все кейсы</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="mono label">Кейс 03 / исследование · UI · frontend · кабинет</div>
+        <h1>Личная страница психолога</h1>
+        <p>Концепция сайта, который помогает узнать специалиста, сопоставить свой запрос с направлениями работы и сделать первый шаг без давления.</p>
+        <div class="meta">
+          <span>Роль: аудитория, структура, контент, UI, сценарий заявки и кабинет</span>
+          <span>Формат: частная практика · сайт · запись · административная панель</span>
+        </div>
+        <div class="status">В разработке · сведения пока демонстрационные</div>
+      </div>
+      <figure class="hero-visual">
+        <img src="case-psychologist-assets/current/home-desktop.png" alt="Актуальная desktop-версия сайта психолога">
+        <figcaption class="mono caption">Актуальный frontend / desktop</figcaption>
+      </figure>
+    </section>
+
+    <section class="problem">
+      <div class="problem-grid">
+        <div><div class="mono label">Задача</div><h2>Уменьшить неопределённость до первой встречи</h2></div>
+        <div class="problem-copy">Человек может нуждаться в поддержке, но сомневаться, подходит ли ему специалист и уместен ли его запрос. <span>Страница должна создавать ясность и доверие, а не усиливать давление.</span></div>
+      </div>
+      <div class="trust-path">
+        <div class="trust-step"><div class="mono">01</div><strong>Узнаю свою ситуацию</strong></div>
+        <div class="trust-step"><div class="mono">02</div><strong>Понимаю специализацию</strong></div>
+        <div class="trust-step"><div class="mono">03</div><strong>Знакомлюсь с психологом</strong></div>
+        <div class="trust-step"><div class="mono">04</div><strong>Узнаю условия встречи</strong></div>
+        <div class="trust-step"><div class="mono">05</div><strong>Записываюсь или задаю вопрос</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Гипотеза аудитории</div><h2>Для кого проектируется сайт</h2></div>
+        <div>
+          <p>Сейчас это кабинетное исследование и proto-personas, а не выводы из интервью. Специализацию, возраст и границы практики нужно подтвердить вместе с психологом.</p>
+          <div class="hypothesis">Основная гипотеза: взрослые, которые внешне продолжают справляться с жизнью, но чувствуют тревогу, потерю опоры, сложности в отношениях или сильную самокритику.</div>
+        </div>
+      </div>
+      <div class="audiences">
+        <article class="audience">
+          <div class="mono">01 / основная аудитория</div>
+          <h3>Устал(а) всё держать под контролем</h3>
+          <p>Работает, выполняет обязанности, но живёт с постоянным напряжением и не может полноценно восстановиться.</p>
+          <ul><li>важен спокойный тон;</li><li>нужна прозрачность процесса;</li><li>не хочет давления и оценок.</li></ul>
+        </article>
+        <article class="audience">
+          <div class="mono">02 / жизненные изменения</div>
+          <h3>Переживает потерю привычной опоры</h3>
+          <p>Расставание, переезд, смена работы или другой переход заставляет заново определять свои решения и границы.</p>
+          <ul><li>хочет сначала познакомиться;</li><li>ищет понятный первый шаг;</li><li>может выбрать онлайн-формат.</li></ul>
+        </article>
+        <article class="audience">
+          <div class="mono">03 / отношения с собой</div>
+          <h3>Сталкивается с самокритикой</h3>
+          <p>Сравнивает себя с другими, сомневается в решениях и замечает повторяющиеся сложности в отношениях.</p>
+          <ul><li>ищет бережный подход;</li><li>проверяет квалификацию;</li><li>ценит конфиденциальность.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Референсы</div><h2>Что изучалось перед выбором направления</h2></div>
+        <p>Референсы нужны не для копирования внешнего вида. Они показывают разные способы объяснить специализацию, подтвердить профессионализм и снизить тревогу перед обращением.</p>
+      </div>
+      <div class="references">
+        <article class="reference"><div class="mono">01 / фокус</div><h3>Mindful Mental Health</h3><p>Узкая тема тревоги, узнаваемые проявления состояния, живая фотография и один спокойный следующий шаг.</p><a href="https://nycmindfulmentalhealthcounseling.com/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">02 / тон</div><h3>Tell me, psy</h3><p>Личный разговорный язык, объяснение подходящего клиента и акцент на безопасном контакте без давления.</p><a href="https://tell-me-psy.ru/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">03 / содержание</div><h3>Анна Тимохина</h3><p>Подробные направления работы, методы, квалификация и правила приёма. В нашем проекте эту информацию нужно показать менее плотно.</p><a href="https://annatimokhina.ru/" target="_blank" rel="noreferrer">Открыть референс ↗</a></article>
+        <article class="reference"><div class="mono">04 / визуальный язык</div><h3>Studio Adagio</h3><p>Натуральная палитра, serif-заголовки, сочетание профессиональности и тепла, ясная навигация и один сценарий записи.</p><a href="https://studioadagio.co/therapist-website-design-mindful-mental-health/" target="_blank" rel="noreferrer">Открыть разбор ↗</a></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="visual-lab">
+        <div class="visual-lab-head">
+          <div><div class="mono label">Визуальная система</div><h2>Спокойная, взрослая и личная</h2></div>
+          <p>Тёплые светлые поверхности снимают ощущение клиники, глубокий зелёный сохраняет профессиональность, а небольшие природные детали поддерживают тему внутренней опоры без эзотерических ассоциаций.</p>
+        </div>
+        <div class="swatches" aria-label="Цветовая палитра">
+          <div class="swatch ink"><span>#26352D</span><strong>Текст</strong></div>
+          <div class="swatch green"><span>#3F5D4A</span><strong>Действие</strong></div>
+          <div class="swatch green2"><span>#789078</span><strong>Спокойный акцент</strong></div>
+          <div class="swatch sage"><span>#DCE4D7</span><strong>Шалфейный фон</strong></div>
+          <div class="swatch cream"><span>#F7F3E9</span><strong>Тёплый раздел</strong></div>
+          <div class="swatch paper"><span>#FFFDF8</span><strong>Светлая бумага</strong></div>
+          <div class="swatch warm"><span>#D9B69B</span><strong>Тёплый маркер</strong></div>
+          <div class="swatch line"><span>#D8DED3</span><strong>Границы</strong></div>
+        </div>
+        <div class="type-pair">
+          <div class="type-card"><div class="mono">Lora / заголовки</div><div class="lora-sample">Можно не справляться со всем в одиночку</div></div>
+          <div class="type-card"><div class="mono">Manrope / интерфейс</div><div class="onest-sample">Понятные условия, спокойная навигация и практическая информация без профессионального жаргона.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Текущий frontend</div><h2>Главная страница собрана целиком</h2></div>
+        <p>Кроме первого экрана готовы блоки запросов, знакомство со специалистом, процесс работы, форматы и стоимость, FAQ, финальный контакт и адаптивная версия. Живой портрет остаётся главным сигналом доверия.</p>
+      </div>
+      <div class="showcase">
+        <figure class="version desktop"><img src="case-psychologist-assets/current/home-desktop.png" alt="Полная главная страница сайта психолога на компьютере"><figcaption><strong>Desktop-версия</strong><span>Полный путь: знакомство, запросы, условия, стоимость, FAQ и заявка</span></figcaption></figure>
+        <figure class="version mobile"><img src="case-psychologist-assets/current/home-mobile.png" alt="Полная главная страница сайта психолога на смартфоне"><figcaption><strong>Mobile-версия</strong><span>Все разделы и действия перестроены для узкого экрана</span></figcaption></figure>
+      </div>
+      <div class="demo-note">Имя, стаж, количество консультаций, цены и профессиональные сведения на изображениях являются демонстрационными. Перед публикацией они должны быть заменены подтверждёнными данными психолога.</div>
+    </section>
+
+    <section class="section" id="support-feature">
+      <div class="support-feature">
+        <div class="support-feature-head">
+          <div><div class="mono label">Бережная микромеханика</div><h2>Поддержка для тех, кто ещё не готов обратиться</h2></div>
+          <p>На странице появилась заметная, но ненавязчивая кнопка «Получите свою поддерживающую фразу дня». Она даёт посетителю ценность без требования оставить контакт и сохраняет право двигаться в собственном темпе.</p>
+        </div>
+        <div class="support-screens">
+          <figure class="support-screen">
+            <img src="case-psychologist-assets/current/support-button.png" alt="Кнопка поддерживающей фразы дня на главной странице психолога">
+            <figcaption><strong>Мягкий альтернативный шаг</strong><span>Кнопка заметна на странице, но не конкурирует с основной заявкой и открывается только по инициативе посетителя.</span></figcaption>
+          </figure>
+          <figure class="support-screen">
+            <img src="case-psychologist-assets/current/support-modal.png" alt="Модальное окно с поддерживающей фразой дня">
+            <figcaption><strong>Одна фраза без вовлекающей петли</strong><span>Внутри только сообщение и кнопка «Спасибо». Фраза закрепляется на день, поэтому механику нельзя бесконечно прокручивать.</span></figcaption>
+          </figure>
+        </div>
+        <div class="support-logic">
+          <div class="support-rule"><div class="mono">01 / контекст</div><strong>Набор учитывает время визита и просмотренные разделы</strong></div>
+          <div class="support-rule"><div class="mono">02 / приватность</div><strong>Координаты мыши, история и чувствительные данные не сохраняются</strong></div>
+          <div class="support-rule"><div class="mono">03 / границы</div><strong>Подсказка прямо обозначена как не заменяющая психологическую помощь</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Сценарий заявки</div><h2>Сайт и кабинет связаны одним процессом</h2></div>
+        <p>Человек оставляет только данные, необходимые для первого контакта. Заявка появляется в кабинете психолога, где её можно обработать, превратить в карточку клиента и назначить посещение.</p>
+      </div>
+      <div class="service-flow">
+        <div class="service-step"><div class="mono">01 / посетитель</div><strong>Выбирает формат</strong><span>Онлайн, очно или пока не определился</span></div>
+        <div class="service-step"><div class="mono">02 / форма</div><strong>Оставляет контакт</strong><span>Имя, способ связи и удобное время ответа</span></div>
+        <div class="service-step"><div class="mono">03 / кабинет</div><strong>Появляется новая заявка</strong><span>Полные сведения доступны после входа</span></div>
+        <div class="service-step"><div class="mono">04 / психолог</div><strong>Связывается и назначает встречу</strong><span>Статус заявки меняется по ходу работы</span></div>
+        <div class="service-step"><div class="mono">05 / работа</div><strong>Ведёт посещения и курс</strong><span>Расписание, оплата, прогресс и заметки</span></div>
+      </div>
+      <div class="product-screens">
+        <figure class="product-screen">
+          <img src="case-psychologist-assets/current/booking-flow.png" alt="Первый шаг формы заявки на консультацию">
+          <figcaption><strong>Пошаговая заявка</strong><span>Три коротких этапа без требования сразу подробно описывать личную ситуацию.</span></figcaption>
+        </figure>
+        <figure class="product-screen">
+          <img src="case-psychologist-assets/current/admin-dashboard.png" alt="Обзор заявок и встреч в кабинете психолога">
+          <figcaption><strong>Заявка продолжает путь в кабинете</strong><span>Новые обращения, встречи и активные клиенты собраны в одном рабочем интерфейсе.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="admin-showcase">
+        <div class="admin-copy">
+          <div class="mono label">Административная панель</div>
+          <h2>Не только получать заявки, но и вести работу дальше</h2>
+          <p>Спроектирован интерактивный кабинет частной практики. Он помогает не терять обращения и видеть следующий рабочий шаг без таблиц и разрозненных переписок.</p>
+          <div class="admin-functions">
+            <div class="admin-function"><div class="mono">01</div><strong>Обзор и новые заявки</strong></div>
+            <div class="admin-function"><div class="mono">02</div><strong>Карточки клиентов</strong></div>
+            <div class="admin-function"><div class="mono">03</div><strong>Посещения и расписание</strong></div>
+            <div class="admin-function"><div class="mono">04</div><strong>Курсы терапии и прогресс</strong></div>
+            <div class="admin-function"><div class="mono">05</div><strong>Приватные заметки</strong></div>
+            <div class="admin-function"><div class="mono">06</div><strong>Уведомления и настройки</strong></div>
+          </div>
+          <div class="security-note">Сейчас это демонстрационный прототип с тестовыми данными в localStorage. Для реальной практики нужны авторизация, защищённый сервер и база, шифрование, журнал действий, резервные копии и юридическая проверка обработки персональных данных.</div>
+        </div>
+        <figure class="admin-visual">
+          <img src="case-psychologist-assets/current/admin-dashboard.png" alt="Desktop-прототип административной панели психолога">
+          <figcaption>Обзор кабинета: заявки, встречи на сегодня, активные клиенты, курсы и быстрые действия.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Архитектура</div><h2>От узнавания ситуации до ведения практики</h2></div>
+        <p>Публичная страница отвечает на эмоциональные и практические вопросы, форма делает первый шаг коротким, а кабинет продолжает сценарий уже со стороны специалиста.</p>
+      </div>
+      <div class="architecture">
+        <div class="architecture-step"><div class="mono">01</div><strong>Запросы и узнаваемые ситуации</strong></div>
+        <div class="architecture-step"><div class="mono">02</div><strong>Психолог, подход и квалификация</strong></div>
+        <div class="architecture-step"><div class="mono">03</div><strong>Формат, стоимость, FAQ и заявка</strong></div>
+        <div class="architecture-step"><div class="mono">04</div><strong>Обработка заявки и карточка клиента</strong></div>
+        <div class="architecture-step"><div class="mono">05</div><strong>Посещения, курсы и настройки</strong></div>
+      </div>
+    </section>
+
+    <section class="result">
+      <div class="result-grid">
+        <div><div class="mono label">Статус</div><h2>Направление найдено, факты ещё проверяются</h2></div>
+        <ul>
+          <li>Сформулирована первичная гипотеза целевой аудитории.</li>
+          <li>Разобран путь от сомнения до первого обращения.</li>
+          <li>Подобраны содержательные и визуальные референсы.</li>
+          <li>Собрана палитра и типографическое направление.</li>
+          <li>Собрана полная адаптивная главная страница.</li>
+          <li>Добавлена приватная контекстная механика поддерживающей фразы дня.</li>
+          <li>Реализована пошаговая форма заявки, связанная с кабинетом.</li>
+          <li>Создан интерактивный прототип административной панели.</li>
+          <li>Спроектированы заявки, клиенты, посещения, курсы и настройки.</li>
+        </ul>
+      </div>
+      <div class="result-note">До запуска нужны интервью со специалистом, подтверждённый контент, реальные документы, usability-тест, защищённый сервер и база, авторизация, требования по персональным данным и ясная информация о границах практики и экстренной помощи.</div>
+    </section>
+
+    <section class="cta">
+      <div class="mono label">Кейс будет дополняться по мере работы</div>
+      <h2>Вернуться к другим проектам</h2>
+      <a class="button" href="homepage-preview.html#cases">Все кейсы</a>
+    </section>
+  </main>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.location.hash) return;
+      var target = document.querySelector(window.location.hash);
+      if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  </script>
+</body>
+</html>

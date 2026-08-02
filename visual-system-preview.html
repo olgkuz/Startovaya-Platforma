@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стартовая площадка — визуальная система</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f4ec;
+      --surface: #ffffff;
+      --ink: #17202a;
+      --muted: #626b78;
+      --primary: #2447d8;
+      --primary-hover: #1836b3;
+      --primary-soft: #e8edff;
+      --signal: #f06449;
+      --line: #dcd8cf;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Onest", "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a { font: inherit; }
+    .page { max-width: 1440px; margin: 0 auto; padding: 0 56px 88px; }
+
+    .header {
+      min-height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-mark { width: 36px; height: 36px; position: relative; flex: none; }
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 18px;
+      width: 27px;
+      height: 15px;
+      border-left: 4px solid var(--primary);
+      border-bottom: 4px solid var(--primary);
+      border-radius: 0 0 0 2px;
+    }
+    .brand-name { font-size: 20px; font-weight: 650; letter-spacing: -0.035em; }
+    .brand-note { margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    .nav { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 500; }
+    .nav a { color: inherit; text-decoration: none; }
+    .header-link { border: 1px solid var(--ink); border-radius: 10px; padding: 11px 17px; }
+
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(440px, .94fr);
+      align-items: center;
+      gap: 72px;
+      padding: 72px 0 84px;
+    }
+
+    .eyebrow, .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--primary); margin-bottom: 24px; }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(58px, 6vw, 88px);
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: -.052em;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 30px 0 0;
+      color: #3d4652;
+      font-size: 19px;
+      line-height: 1.58;
+    }
+
+    .actions { display: flex; align-items: center; gap: 24px; margin-top: 34px; }
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .secondary-link { color: var(--ink); font-weight: 550; text-underline-offset: 5px; }
+
+    .service-line {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .evidence { position: relative; min-height: 480px; }
+    .evidence::before {
+      content: "";
+      position: absolute;
+      left: 53px;
+      top: 39px;
+      bottom: 35px;
+      width: 3px;
+      background: linear-gradient(var(--signal) 0 8%, var(--line) 8% 65%, var(--primary) 65% 100%);
+      border-radius: 3px;
+    }
+    .evidence::after {
+      content: "";
+      position: absolute;
+      left: 47px;
+      top: 30px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .material-card {
+      position: absolute;
+      width: 290px;
+      min-height: 172px;
+      padding: 20px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 45px rgba(23,32,42,.08);
+    }
+    .material-card.one { left: 84px; top: 0; transform: rotate(-3deg); }
+    .material-card.two { right: 18px; top: 143px; transform: rotate(2deg); }
+    .material-card.three { left: 70px; bottom: 0; width: 360px; }
+    .card-label { color: var(--muted); }
+    .photo-placeholder {
+      height: 92px;
+      margin-top: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d8dedb, #f2e9db 60%, #b7c8c2);
+    }
+    .ui-placeholder { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ui-placeholder span { height: 42px; border-radius: 9px; background: var(--primary-soft); }
+    .ui-placeholder span:first-child { grid-column: 1 / -1; height: 58px; background: var(--ink); }
+    .browser-bar { display: flex; gap: 5px; margin-bottom: 17px; }
+    .browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+    .browser-body { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+    .browser-copy { height: 88px; border-radius: 10px; background: linear-gradient(var(--ink) 0 12px, transparent 12px 26px, #d8dce2 26px 34px, transparent 34px 44px, #d8dce2 44px 52px, transparent 52px); }
+    .browser-image { height: 88px; border-radius: 10px; background: linear-gradient(135deg, #a8bbb7, #e7dfd1); }
+
+    .principles {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 70px;
+      border-top: 1px solid var(--line);
+      padding-top: 68px;
+    }
+    h2 { margin: 0; font-size: 48px; line-height: 1.05; letter-spacing: -.042em; font-weight: 600; }
+    .principles-copy p { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 560px; }
+    .stages { display: grid; gap: 0; }
+    .stage { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .stage .mono { color: var(--primary); padding-top: 4px; }
+    .stage strong { display: block; font-size: 18px; font-weight: 600; }
+    .stage span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+
+    .tokens {
+      margin-top: 78px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .token { min-height: 114px; border-radius: 16px; padding: 18px; border: 1px solid rgba(23,32,42,.1); }
+    .token .mono { font-size: 10px; }
+    .token strong { display: block; margin-top: 42px; font-size: 14px; }
+    .token.canvas { background: var(--canvas); }
+    .token.surface { background: var(--surface); }
+    .token.ink { background: var(--ink); color: white; }
+    .token.primary { background: var(--primary); color: white; }
+    .token.signal { background: var(--signal); color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .page { padding: 0 22px 64px; }
+      .nav a:not(.header-link) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 54px; }
+      h1 { font-size: clamp(44px, 13vw, 70px); }
+      .evidence { min-height: 430px; }
+      .principles { grid-template-columns: 1fr; }
+      .tokens { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-name">СТАРТОВАЯ / ПЛОЩАДКА</div>
+          <div class="brand-note">Сайты для малого бизнеса</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#">Кейсы</a><a href="#">Услуги</a><a href="#">Процесс</a><a href="#">Обо мне</a>
+        <a class="header-link" href="#">Связаться</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Сайты для малого бизнеса — от идеи до запуска</div>
+        <h1>Ваш сайт —<br>от идеи до запуска</h1>
+        <p class="lead">Изучаю бизнес, продумываю структуру, пишу тексты, обрабатываю фотографии, создаю дизайн, разрабатываю и запускаю сайт. Вы работаете с одним человеком на всех этапах.</p>
+        <div class="actions">
+          <a class="primary-button" href="#">Нужен сайт</a>
+          <a class="secondary-link" href="#">Посмотреть кейс →</a>
+        </div>
+        <div class="service-line">Структура · Тексты · Фотографии · Дизайн · Разработка · Запуск</div>
+      </div>
+
+      <div class="evidence" aria-label="Путь от материалов бизнеса к готовому сайту">
+        <article class="material-card one">
+          <div class="mono card-label">01 / МАТЕРИАЛЫ БИЗНЕСА</div>
+          <div class="photo-placeholder"></div>
+        </article>
+        <article class="material-card two">
+          <div class="mono card-label">02 / ДИЗАЙН</div>
+          <div class="ui-placeholder"><span></span><span></span><span></span></div>
+        </article>
+        <article class="material-card three">
+          <div class="browser-bar"><i></i><i></i><i></i></div>
+          <div class="browser-body"><div class="browser-copy"></div><div class="browser-image"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="principles-copy">
+        <div class="eyebrow">Процесс</div>
+        <h2>От направления<br>до набора высоты</h2>
+        <p>Работа движется по понятному маршруту. Каждый этап заканчивается результатом, который можно посмотреть и проверить.</p>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="mono">01</div><div><strong>Определяем направление</strong><span>Изучаем бизнес и аудиторию</span></div></div>
+        <div class="stage"><div class="mono">02</div><div><strong>Строим маршрут</strong><span>Создаём структуру сайта</span></div></div>
+        <div class="stage"><div class="mono">03</div><div><strong>Собираем проект</strong><span>Тексты, фотографии и дизайн</span></div></div>
+        <div class="stage"><div class="mono">04</div><div><strong>Запускаем</strong><span>Разработка, тестирование и публикация</span></div></div>
+        <div class="stage"><div class="mono">05</div><div><strong>Набираем высоту</strong><span>SEO, аналитика и развитие</span></div></div>
+      </div>
+    </section>
+
+    <section class="tokens" aria-label="Цветовая палитра">
+      <div class="token canvas"><div class="mono">CANVAS</div><strong>#F7F4EC</strong></div>
+      <div class="token surface"><div class="mono">SURFACE</div><strong>#FFFFFF</strong></div>
+      <div class="token ink"><div class="mono">INK</div><strong>#17202A</strong></div>
+      <div class="token primary"><div class="mono">PRIMARY</div><strong>#2447D8</strong></div>
+      <div class="token signal"><div class="mono">SIGNAL</div><strong>#F06449</strong></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс «Душевые ограждения на заказ» — Стартовая / Площадка</title>
+  <link href="/local-fonts.css" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f4ec;
+      --surface: #fff;
+      --ink: #17202a;
+      --muted: #626b78;
+      --primary: #2447d8;
+      --primary-soft: #e8edff;
+      --signal: #f06449;
+      --line: #dcd8cf;
+      --olive: #4f4732;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font-family: Onest, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 0 56px 96px; }
+    .header { height: 104px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-mark { position: relative; width: 38px; height: 38px; flex: none; }
+    .brand-mark::before { content: ""; position: absolute; width: 9px; height: 9px; left: 3px; top: 2px; border-radius: 50%; background: var(--signal); }
+    .brand-mark::after { content: ""; position: absolute; width: 28px; height: 18px; left: 7px; top: 17px; border-left: 4px solid var(--primary); border-bottom: 4px solid var(--primary); }
+    .brand strong { display: block; font-size: 18px; letter-spacing: -.035em; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .back { font-size: 14px; text-underline-offset: 4px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .label { color: var(--primary); margin-bottom: 22px; }
+
+    .hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; padding: 76px 0 88px; }
+    h1 { margin: 0; font-size: clamp(60px, 7vw, 104px); line-height: .94; letter-spacing: -.055em; font-weight: 600; }
+    .hero p { max-width: 620px; margin: 30px 0 0; color: #3f4853; font-size: 19px; line-height: 1.58; }
+    .meta { margin-top: 34px; display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; color: var(--primary); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .hero-visual { position: relative; padding: 20px 20px 52px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; transform: rotate(1deg); box-shadow: 0 22px 60px rgba(23,32,42,.1); }
+    .hero-visual img { width: 100%; aspect-ratio: 1.18; object-fit: cover; object-position: top; border-radius: 14px; }
+    .hero-visual .caption { position: absolute; bottom: 18px; left: 22px; color: var(--muted); }
+
+    .problem { margin: 0 -56px; padding: 92px 56px; background: var(--ink); color: white; }
+    .problem-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    h2 { margin: 0; font-size: clamp(42px, 5vw, 70px); line-height: 1.02; letter-spacing: -.048em; font-weight: 600; }
+    .problem-copy { font-size: 24px; line-height: 1.45; max-width: 720px; }
+    .flow { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .flow-card { min-height: 150px; padding: 22px; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; }
+    .flow-card .mono { color: #9db0ff; }
+    .flow-card strong { display: block; margin-top: 28px; font-size: 17px; line-height: 1.35; }
+
+    .section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; margin-bottom: 56px; }
+    .section-head p { margin: 0; max-width: 700px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .methods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .method { min-height: 178px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .method .mono { color: var(--primary); }
+    .method strong { display: block; margin-top: 58px; font-size: 17px; line-height: 1.35; }
+    .note { margin-top: 20px; color: var(--muted); font-size: 13px; }
+
+    .insight { display: grid; grid-template-columns: .7fr 1.3fr; gap: 80px; align-items: start; }
+    .big-number { color: var(--primary); font-size: clamp(86px, 12vw, 168px); line-height: .8; letter-spacing: -.07em; font-weight: 600; }
+    .insight blockquote { margin: 0; font-size: 36px; line-height: 1.25; letter-spacing: -.025em; }
+    .insight p { color: var(--muted); line-height: 1.6; }
+
+    .artifact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .artifact { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .artifact-media { height: 330px; display: flex; align-items: center; overflow: hidden; padding: 16px; background: #f1f0eb; }
+    .artifact-media img { width: 100%; height: 100%; object-fit: contain; }
+    .artifact-body { padding: 22px; border-top: 1px solid var(--line); }
+    .artifact-body strong { display: block; font-size: 20px; }
+    .artifact-body p { margin: 8px 0 0; color: var(--muted); line-height: 1.5; }
+
+    .product-showcase { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 28px; }
+    .version { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+    .version img { width: 100%; object-fit: cover; object-position: top; border-radius: 12px; }
+    .version.desktop img { aspect-ratio: 1.35; }
+    .version.mobile { width: 100%; }
+    .version.mobile img { aspect-ratio: 390 / 844; }
+    .version figcaption { padding: 18px 4px 4px; }
+    .version strong { display: block; font-size: 19px; }
+    .version span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+    .gallery-feature { display: grid; grid-template-columns: 1.3fr .7fr; gap: 60px; align-items: start; }
+    .gallery-image { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .gallery-image img { width: 100%; border-radius: 12px; }
+    .gallery-copy { position: sticky; top: 30px; }
+    .gallery-copy p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .admin-note { margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .admin-note .mono { color: var(--primary); }
+    .admin-note strong { display: block; margin-top: 16px; font-size: 19px; line-height: 1.35; }
+    .admin-note p { margin: 10px 0 0; font-size: 14px; }
+
+    .feature { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; align-items: start; }
+    .feature-copy { position: sticky; top: 30px; }
+    .feature-copy p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .feature-copy ul { padding: 0; margin: 30px 0 0; list-style: none; display: grid; gap: 14px; }
+    .feature-copy li { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .feature-image { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+    .feature-image img { width: 100%; border-radius: 12px; }
+
+    .result { margin-top: 100px; padding: 70px; background: var(--primary-soft); border-radius: 28px; }
+    .result-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+    .result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+    .result li { padding-bottom: 18px; border-bottom: 1px solid #cbd4f7; font-size: 17px; line-height: 1.5; }
+    .result-note { margin-top: 34px; color: var(--muted); font-size: 13px; }
+
+    .cta { padding: 100px 0 20px; text-align: center; }
+    .cta h2 { max-width: 800px; margin: 0 auto; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 34px; padding: 0 26px; border-radius: 12px; background: var(--primary); color: white; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .shell { padding: 0 20px 64px; }
+      .hero, .problem-grid, .section-head, .insight, .gallery-feature, .feature, .result-grid { grid-template-columns: 1fr; gap: 36px; }
+      .problem { margin: 0 -20px; padding: 70px 20px; }
+      .flow, .methods { grid-template-columns: 1fr 1fr; }
+      .artifact-grid { grid-template-columns: 1fr; }
+      .product-showcase { grid-template-columns: 1fr minmax(220px, 42%); }
+      .result { padding: 34px 24px; }
+    }
+    @media (max-width: 620px) {
+      .header { height: 86px; }
+      .brand small { display: none; }
+      .brand strong { font-size: 14px; }
+      .hero { padding-top: 56px; }
+      h1 { font-size: clamp(48px, 15vw, 72px); }
+      .flow, .methods, .product-showcase { grid-template-columns: 1fr; }
+      .artifact-media { height: 280px; }
+      .version.mobile { width: min(100%, 310px); margin-inline: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>СТАРТОВАЯ / ПЛОЩАДКА</strong><small>Сайты для малого бизнеса</small></span>
+      </a>
+      <a class="back" href="/#cases">← Все кейсы</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="mono label">Кейс 01 / UX · UI · Angular</div>
+        <h1>Душевые<br>ограждения<br>на заказ</h1>
+        <p>Рабочий сайт компании, которая проектирует, изготавливает и устанавливает конструкции из стекла по индивидуальным размерам.</p>
+        <div class="meta">
+          <span>Роль: исследование, структура, контент, дизайн и разработка</span>
+          <span>Период: с 2024 года</span>
+        </div>
+        <a class="project-link" href="https://www.steklodush-spb.ru/" target="_blank" rel="noopener noreferrer">Открыть рабочий сайт ↗</a>
+      </div>
+      <figure class="hero-visual">
+        <img src="case-showerglass-assets/current/home-desktop.png" alt="Главная страница сайта душевых ограждений на заказ">
+        <figcaption class="mono caption">Рабочий сайт / desktop</figcaption>
+      </figure>
+    </section>
+
+    <section class="problem">
+      <div class="problem-grid">
+        <div><div class="mono label">Задача</div><h2>Не просто обновить дизайн</h2></div>
+        <div class="problem-copy">Старый сайт приводил людей за отдельной фурнитурой, хотя основная услуга компании — проектирование, изготовление и монтаж конструкций из стекла под ключ.</div>
+      </div>
+      <div class="flow">
+        <div class="flow-card"><div class="mono">01</div><strong>Сайт показывал весь ассортимент поставщика</strong></div>
+        <div class="flow-card"><div class="mono">02</div><strong>Поиск приводил запросы на отдельные детали</strong></div>
+        <div class="flow-card"><div class="mono">03</div><strong>Главная услуга терялась в структуре</strong></div>
+        <div class="flow-card"><div class="mono">04</div><strong>Менеджеры обрабатывали нерелевантные обращения</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Исследование</div><h2>Решения начались с наблюдений</h2></div>
+        <p>В основу легли обращения реальных клиентов, анализ трафика существующего сайта и опыт компании. Дополнительно были изучены аудитория, сайты конкурентов и путь пользователя от знакомства с услугой до запроса расчёта.</p>
+      </div>
+      <div class="methods">
+        <div class="method"><div class="mono">01</div><strong>Опрос клиентов</strong></div>
+        <div class="method"><div class="mono">02</div><strong>Звонки и обращения</strong></div>
+        <div class="method"><div class="mono">03</div><strong>Яндекс Метрика</strong></div>
+        <div class="method"><div class="mono">04</div><strong>4 proto-personas</strong></div>
+        <div class="method"><div class="mono">05</div><strong>5 конкурентов</strong></div>
+      </div>
+      <div class="note">Исследование помогло проверить исходные предположения и определить приоритеты содержания будущего сайта.</div>
+    </section>
+
+    <section class="section insight">
+      <div class="big-number">≈80%</div>
+      <div>
+        <div class="mono label">Продуктовый фокус</div>
+        <blockquote>Душевые ограждения были флагманским продуктом, но не главным сценарием старого сайта.</blockquote>
+        <p>Внутренний анализ заказов показал, что около 80% договоров приходилось на душевые ограждения. Поэтому этот продукт стал главным сценарием сайта, а остальные изделия из стекла были вынесены в отдельные разделы.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Структура</div><h2>Исследование превратилось в понятный маршрут</h2></div>
+        <p>Схемы помогли сократить путь нового клиента: выбрать тип конструкции, посмотреть реальные работы, указать параметры и отправить данные для расчёта.</p>
+      </div>
+      <div class="artifact-grid">
+        <article class="artifact">
+          <div class="artifact-media"><img src="case-showerglass-assets/research/user-flow.png" alt="Схема пользовательских сценариев"></div>
+          <div class="artifact-body"><strong>Пользовательские сценарии</strong></div>
+        </article>
+        <article class="artifact">
+          <div class="artifact-media"><img src="case-showerglass-assets/research/site-map.png" alt="Схема структуры сайта"></div>
+          <div class="artifact-body"><strong>Структура сайта</strong></div>
+        </article>
+        <article class="artifact">
+          <div class="artifact-media"><img src="case-showerglass-assets/research/adaptive-wireframes.png" alt="Прототипы интерфейса для разных экранов"></div>
+          <div class="artifact-body"><strong>Адаптивные прототипы</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><div class="mono label">Интерфейс</div><h2>Готовый сайт работает на разных экранах</h2></div>
+        <p>Адаптивный интерфейс сохраняет продуктовый фокус и короткий путь к обращению как на большом экране, так и на смартфоне.</p>
+      </div>
+      <div class="product-showcase">
+        <figure class="version desktop">
+          <img src="case-showerglass-assets/current/home-desktop.png" alt="Рабочая главная страница сайта на компьютере">
+          <figcaption><strong>Desktop-версия</strong><span>Главная страница рабочего сайта</span></figcaption>
+        </figure>
+        <figure class="version mobile">
+          <img src="case-showerglass-assets/current/home-mobile.png" alt="Рабочая главная страница сайта на смартфоне">
+          <figcaption><strong>Mobile-версия</strong><span>Тот же сценарий на смартфоне</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section gallery-feature">
+      <figure class="gallery-image">
+        <img src="case-showerglass-assets/current/gallery-desktop.png" alt="Галерея выполненных работ на сайте">
+      </figure>
+      <div class="gallery-copy">
+        <div class="mono label">Реальные работы</div>
+        <h2>Более 90 примеров в галерее</h2>
+        <p>Фотографии готовых объектов помогают оценить разные типы конструкций, варианты стекла и фурнитуры ещё до обращения в компанию.</p>
+        <div class="admin-note">
+          <div class="mono">Управление контентом</div>
+          <strong>Галерея и статьи обновляются через админ-панель</strong>
+          <p>Владелец сайта может самостоятельно добавлять новые работы и публиковать экспертные материалы без изменения кода интерфейса.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature">
+      <div class="feature-copy">
+        <div class="mono label">Главная функция</div>
+        <h2>Параметры превращаются в задание на расчёт</h2>
+        <p>Пользователь не получает обещание мгновенной точной цены. Вместо этого интерфейс помогает последовательно выбрать характеристики индивидуального изделия.</p>
+        <ul>
+          <li>Цвет и обработка стекла</li>
+          <li>Цвет фурнитуры</li>
+          <li>Петли и ручки</li>
+          <li>Вариант монтажа</li>
+          <li>Размеры и контактные данные</li>
+        </ul>
+      </div>
+      <figure class="feature-image">
+        <img src="case-showerglass-assets/current/configurator-desktop.png" alt="Текущий конфигуратор двери в душ">
+      </figure>
+    </section>
+
+    <section class="result">
+      <div class="result-grid">
+        <div><div class="mono label">Результат</div><h2>Проверяемые изменения без выдуманных процентов</h2></div>
+        <ul>
+          <li>Основной продукт получил отдельный пользовательский путь.</li>
+          <li>Посетитель может выбрать параметры и передать их для расчёта.</li>
+          <li>Реальные работы собраны в галерею.</li>
+          <li>В галерее опубликовано более 90 примеров выполненных работ.</li>
+          <li>Новые работы и статьи можно добавлять через админ-панель.</li>
+          <li>Интерфейс адаптирован для разных экранов.</li>
+          <li>Подготовлены SSR, метаданные, JSON-LD, sitemap и аналитика.</li>
+        </ul>
+      </div>
+      <div class="result-note">Коммерческие показатели будут добавлены только после проверки достаточного периода данных Яндекс Метрики.</div>
+    </section>
+
+    <section class="cta">
+      <div class="mono label">Следующий проект может начаться с короткого сообщения</div>
+      <h2>Нужен сайт для вашего бизнеса?</h2>
+      <a class="button" href="/#contact">Нужен сайт</a>
+    </section>
+  </main>
+</body>
+</html>

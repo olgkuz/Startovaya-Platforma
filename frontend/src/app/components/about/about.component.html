@@ -1,0 +1,61 @@
+<section class="section section-line" id="about" aria-labelledby="about-title">
+  <div class="about">
+    <div class="about-panel" aria-label="Основные направления работы">
+      <span class="mono">один специалист / полный цикл</span>
+      <div class="about-stack"><span>UX/UI</span><span>Angular</span><span>NestJS</span></div>
+      <span class="mono">содержание · интерфейс · код · запуск</span>
+    </div>
+
+    <div class="about-copy">
+      <div class="eyebrow">Обо мне</div>
+      <h2 id="about-title">Лично собираю сайт от содержания до публикации</h2>
+      <p>
+        Я — UI/UX-дизайнер и full-stack TypeScript-разработчик. Проектирую адаптивные интерфейсы,
+        работаю с Angular и NestJS и связываю визуальные решения с реальной логикой сайта.
+      </p>
+      <p>
+        Мне интересны небольшие компании и мастера, у которых уже есть продукт, опыт и фотографии,
+        но нет времени превращать всё это в понятный сайт.
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <strong>Один контекст</strong>
+          <span>Человек, который обсуждает с вами бизнес, сам проектирует и реализует сайт.</span>
+        </div>
+        <div class="fact">
+          <strong>Видимый прогресс</strong>
+          <span>Работа делится на этапы с отдельными результатами и демонстрациями.</span>
+        </div>
+        <div class="fact">
+          <strong>Дизайн учитывает код</strong>
+          <span>Мобильная версия, контент и технические ограничения учитываются заранее.</span>
+        </div>
+        <div class="fact">
+          <strong>Проект остаётся у клиента</strong>
+          <span>Домен, макеты, репозиторий и доступы передаются заказчику.</span>
+        </div>
+      </div>
+      <a class="button about-more" href="/about">Подробнее обо мне и образовании</a>
+    </div>
+  </div>
+
+  <div class="education" aria-labelledby="education-title">
+    <div class="education-head">
+      <h3 id="education-title">Образование и профессиональная траектория</h3>
+      <p>
+        От инженерной системности и понимания экономики бизнеса — к проектированию интерфейсов и
+        разработке веб-приложений.
+      </p>
+    </div>
+    <div class="education-grid">
+      @for (item of education; track item.number) {
+        <article class="education-card">
+          <span class="mono">{{ item.number }} / {{ item.direction }}</span>
+          <h4>{{ item.title }}</h4>
+          <span class="education-kind">{{ item.kind }}</span>
+          <span class="education-place">{{ item.place }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="process-wrap">
+    <div class="process">
+      <div>
+        <div class="eyebrow">Процесс</div>
+        <h2 id="process-title">От направления<br />до набора высоты</h2>
+        <p>
+          Работа движется по понятному маршруту. Каждый этап заканчивается результатом, который
+          можно посмотреть и проверить.
+        </p>
+      </div>
+      <div class="steps">
+        @for (step of steps; track step.number) {
+          <div class="step">
+            <span class="mono">{{ step.number }}</span>
+            <div>
+              <strong>{{ step.title }}</strong>
+              <span>{{ step.description }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

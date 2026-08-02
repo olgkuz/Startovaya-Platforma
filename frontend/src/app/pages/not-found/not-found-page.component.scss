@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.not-found {
+  min-height: 650px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.not-found h1 {
+  max-width: 760px;
+}
+
+.not-found p {
+  margin-bottom: 34px;
+  font-size: 19px;
+}

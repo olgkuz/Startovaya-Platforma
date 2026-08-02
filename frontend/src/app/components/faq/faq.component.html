@@ -1,0 +1,16 @@
+<section class="section section-line" aria-labelledby="faq-title">
+  <div class="faq">
+    <div>
+      <div class="eyebrow">Коротко о важном</div>
+      <h2 id="faq-title">До начала работы</h2>
+    </div>
+    <div class="faq-list">
+      @for (item of items; track item.question; let first = $first) {
+        <details [open]="first">
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
