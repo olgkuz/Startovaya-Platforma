@@ -46,6 +46,15 @@
   background: #efebe2;
 }
 
+#style-controls,
+#style-preview {
+  scroll-margin-top: 24px;
+}
+
+.lab-mobile-jump {
+  display: none;
+}
+
 .lab-controls {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -75,7 +84,7 @@ legend {
 legend span {
   margin-right: 9px;
   color: var(--primary);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
 }
 
@@ -203,16 +212,16 @@ button {
 }
 
 .sample-modern {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-primary);
   font-weight: 650;
 }
 
 .sample-editorial {
-  font-family: 'Prata', serif;
+  font-family: var(--font-editorial);
 }
 
 .sample-human {
-  font-family: 'Lora', serif;
+  font-family: var(--font-human);
   font-style: italic;
 }
 
@@ -402,34 +411,34 @@ button {
 }
 
 .font-modern .demo-copy h2 {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-primary);
   font-weight: 600;
 }
 
 .font-modern .demo-copy,
 .font-modern .demo-header {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-support);
 }
 
 .font-editorial .demo-copy h2 {
-  font-family: 'Prata', serif;
+  font-family: var(--font-editorial);
   font-weight: 400;
   letter-spacing: -0.035em;
 }
 
 .font-editorial .demo-copy,
 .font-editorial .demo-header {
-  font-family: 'Onest', sans-serif;
+  font-family: var(--font-primary);
 }
 
 .font-human .demo-copy h2 {
-  font-family: 'Lora', serif;
+  font-family: var(--font-human);
   font-weight: 500;
 }
 
 .font-human .demo-copy,
 .font-human .demo-header {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-support);
 }
 
 .demo-image {
@@ -588,6 +597,28 @@ button {
   background: #fff;
 }
 
+.preview-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.copy-choice {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.copy-message {
+  font-size: 11px;
+}
+
 .preview-summary span,
 .preview-summary strong {
   display: block;
@@ -695,6 +726,23 @@ button {
     display: block;
   }
 
+  .lab-mobile-jump {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .lab-mobile-jump-controls {
+    margin-top: 12px;
+  }
+
   fieldset {
     border-right: 0 !important;
   }
@@ -759,6 +807,14 @@ button {
   .preview-summary {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .preview-actions {
+    display: grid;
+  }
+
+  .copy-choice {
+    width: 100%;
   }
 
   .lab-outro {

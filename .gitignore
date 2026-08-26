@@ -1,0 +1,27 @@
+# Deployment archives
+*.tar.gz
+*.zip
+*.7z
+
+# Dependencies and generated Angular files
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/out-tsc/
+
+# Local browser profiles created by visual checks
+/edge-cdp/
+/edge-headless-privacy/
+/chrome-headless-case/
+/chrome-headless-privacy/
+/chrome-headless-privacy-2/
+
+# Private source documents; only prepared copies belong in frontend/public
+/materials/diplomas/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

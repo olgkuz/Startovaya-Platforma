@@ -8,6 +8,7 @@ type FontId = 'modern' | 'editorial' | 'human';
 type TextPosition = 'left' | 'center';
 type MenuPosition = 'center' | 'right';
 type ImageMode = 'none' | 'side' | 'background';
+type CopyStatus = 'idle' | 'copied' | 'error';
 
 interface Niche {
   readonly id: NicheId;
@@ -48,8 +49,7 @@ export class StyleLabPageComponent {
       label: 'Небольшой бизнес',
       eyebrow: 'Мастерская в Санкт-Петербурге',
       title: 'Вещи, которые хочется оставить надолго',
-      description:
-        'Делаем предметы для дома небольшими сериями и бережно доставляем по России.',
+      description: 'Делаем предметы для дома небольшими сериями и бережно доставляем по России.',
       cta: 'Посмотреть коллекцию',
       note: 'Спокойная подача, ясная структура и акцент на продукте.',
     },
@@ -57,28 +57,27 @@ export class StyleLabPageComponent {
       id: 'expert',
       label: 'Специалист',
       eyebrow: 'Консультации и сопровождение',
-      title: 'Помогаю увидеть задачу целиком',
+      title: 'Разберём задачу и составим план работы',
       description:
         'Разбираемся в ситуации, определяем опорные точки и составляем реалистичный план действий.',
-      cta: 'Познакомиться',
+      cta: 'Обсудить задачу',
       note: 'Личный тон, доверие и понятный следующий шаг.',
     },
     {
       id: 'care',
       label: 'Забота и здоровье',
       eyebrow: 'Пространство бережной поддержки',
-      title: 'Здесь можно двигаться в своём темпе',
+      title: 'Индивидуальные консультации очно и онлайн',
       description: 'Индивидуальные встречи в спокойной атмосфере — очно и онлайн.',
-      cta: 'Как проходят встречи',
+      cta: 'Узнать о консультациях',
       note: 'Мягкая контрастность, воздух и отсутствие визуального давления.',
     },
     {
       id: 'creative',
       label: 'Творческий проект',
       eyebrow: 'Авторская студия',
-      title: 'Искусство замечать живое',
-      description:
-        'Оригинальные работы, новые серии и история мастерской без посредников.',
+      title: 'Пейзажи, написанные на пленэре',
+      description: 'Оригинальные работы, новые серии и история мастерской без посредников.',
       cta: 'Смотреть работы',
       note: 'Выразительная типографика и больше пространства для изображения.',
     },
@@ -141,13 +140,13 @@ export class StyleLabPageComponent {
   protected readonly textPosition = signal<TextPosition>('left');
   protected readonly menuPosition = signal<MenuPosition>('right');
   protected readonly imageMode = signal<ImageMode>('side');
+  protected readonly copyStatus = signal<CopyStatus>('idle');
 
   protected readonly selectedNiche = computed(
     () => this.niches.find((item) => item.id === this.selectedNicheId()) ?? this.niches[0],
   );
   protected readonly selectedPalette = computed(
-    () =>
-      this.palettes.find((item) => item.id === this.selectedPaletteId()) ?? this.palettes[0],
+    () => this.palettes.find((item) => item.id === this.selectedPaletteId()) ?? this.palettes[0],
   );
   protected readonly selectedFont = computed(
     () => this.fonts.find((item) => item.id === this.selectedFontId()) ?? this.fonts[0],
@@ -155,6 +154,7 @@ export class StyleLabPageComponent {
 
   protected selectNiche(id: NicheId): void {
     this.selectedNicheId.set(id);
+    this.resetCopyStatus();
 
     const recommended: Record<NicheId, PaletteId> = {
       local: 'sand',
@@ -167,21 +167,58 @@ export class StyleLabPageComponent {
 
   protected selectPalette(id: PaletteId): void {
     this.selectedPaletteId.set(id);
+    this.resetCopyStatus();
   }
 
   protected selectFont(id: FontId): void {
     this.selectedFontId.set(id);
+    this.resetCopyStatus();
   }
 
   protected setTextPosition(position: TextPosition): void {
     this.textPosition.set(position);
+    this.resetCopyStatus();
   }
 
   protected setMenuPosition(position: MenuPosition): void {
     this.menuPosition.set(position);
+    this.resetCopyStatus();
   }
 
   protected setImageMode(mode: ImageMode): void {
     this.imageMode.set(mode);
+    this.resetCopyStatus();
+  }
+
+  protected async copySelection(): Promise<void> {
+    const textPosition = this.textPosition() === 'left' ? 'слева' : 'по центру';
+    const menuPosition = this.menuPosition() === 'center' ? 'по центру' : 'справа';
+    const imageMode: Record<ImageMode, string> = {
+      none: 'без изображения',
+      side: 'изображение справа',
+      background: 'изображение на фоне',
+    };
+    const selection = [
+      'Стартовая площадка — выбранное сочетание',
+      `Ниша: ${this.selectedNiche().label}`,
+      `Палитра: ${this.selectedPalette().label}`,
+      `Шрифты: ${this.selectedFont().label}`,
+      `Заголовок: ${textPosition}`,
+      `Меню: ${menuPosition}`,
+      `Изображение: ${imageMode[this.imageMode()]}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(selection);
+      this.copyStatus.set('copied');
+    } catch {
+      this.copyStatus.set('error');
+    }
+  }
+
+  private resetCopyStatus(): void {
+    if (this.copyStatus() !== 'idle') {
+      this.copyStatus.set('idle');
+    }
   }
 }

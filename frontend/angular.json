@@ -26,17 +26,25 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "externalDependencies": [
+              "/local-fonts.css"
+            ],
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public",
                 "ignore": [
                   "about-documents/**",
-                  "case-showerglass-assets/source-pages/**"
+                  "case-showerglass-assets/source-pages/**",
+                  "**/README.md",
+                  "brand-mark.svg",
+                  "case-artist-assets/current/hero-horizon.png",
+                  "case-psychologist-assets/current/admin-mobile.png",
+                  "case-shelter-assets/current/admin-desktop.png"
                 ]
               },
               {
-                "glob": "*-clean.jpg",
+                "glob": "*-clean.webp",
                 "input": "public/about-documents",
                 "output": "about-documents"
               }
@@ -93,17 +101,25 @@
             ],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
+            "externalDependencies": [
+              "/local-fonts.css"
+            ],
             "assets": [
               {
                 "glob": "**/*",
                 "input": "public",
                 "ignore": [
                   "about-documents/**",
-                  "case-showerglass-assets/source-pages/**"
+                  "case-showerglass-assets/source-pages/**",
+                  "**/README.md",
+                  "brand-mark.svg",
+                  "case-artist-assets/current/hero-horizon.png",
+                  "case-psychologist-assets/current/admin-mobile.png",
+                  "case-shelter-assets/current/admin-desktop.png"
                 ]
               },
               {
-                "glob": "*-clean.jpg",
+                "glob": "*-clean.webp",
                 "input": "public/about-documents",
                 "output": "about-documents"
               }

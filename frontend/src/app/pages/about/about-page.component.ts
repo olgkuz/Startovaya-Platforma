@@ -43,15 +43,15 @@ export class AboutPageComponent {
       description:
         'Инженерная подготовка научила разбирать сложную задачу на части, учитывать ограничения и проверять решение до запуска.',
       relevance:
-        'В веб-проектах эта основа помогает проектировать структуру, взаимосвязи страниц и техническую логику без случайных решений.',
+        'В веб-проектах это помогает продумывать структуру, связи между страницами и техническую логику до начала разработки.',
       slides: [
         {
-          src: '/about-documents/engineering-cover-clean.jpg',
+          src: '/about-documents/engineering-cover-clean.webp',
           alt: 'Обложка диплома о высшем образовании',
           label: 'Обложка диплома',
         },
         {
-          src: '/about-documents/engineering-diploma-clean.jpg',
+          src: '/about-documents/engineering-diploma-clean.webp',
           alt: 'Диплом инженера-механика Ольги Кузнецовой',
           label: 'Квалификация «инженер-механик»',
         },
@@ -68,15 +68,15 @@ export class AboutPageComponent {
       description:
         'Обучение дополнило технический взгляд пониманием процессов компании, маркетинга, затрат и целей бизнеса.',
       relevance:
-        'Поэтому сайт рассматривается не как отдельная картинка, а как рабочий инструмент: кому он нужен, что должен объяснить и к какому действию привести.',
+        'Эти знания помогают определить, кому нужен сайт, какую информацию показать и какое действие предложить посетителю.',
       slides: [
         {
-          src: '/about-documents/economics-cover-clean.jpg',
+          src: '/about-documents/economics-cover-clean.webp',
           alt: 'Обложка диплома магистра',
           label: 'Обложка диплома',
         },
         {
-          src: '/about-documents/economics-master-clean.jpg',
+          src: '/about-documents/economics-master-clean.webp',
           alt: 'Диплом магистра экономики Ольги Кузнецовой',
           label: 'Магистр по направлению «Экономика»',
         },
@@ -93,20 +93,20 @@ export class AboutPageComponent {
       description:
         'Исследования аудитории, информационная архитектура, прототипы, визуальная система и адаптивные интерфейсы.',
       relevance:
-        'Дизайн строится вокруг реального сценария пользователя и содержания бизнеса, а не вокруг декоративных эффектов.',
+        'Использую исследования, карту сайта и прототипы, чтобы выстроить понятный путь от первого экрана до обращения.',
       slides: [
         {
-          src: '/about-documents/ux-cover-clean.jpg',
+          src: '/about-documents/ux-cover-clean.webp',
           alt: 'Обложка диплома о профессиональной переподготовке',
           label: 'Обложка диплома',
         },
         {
-          src: '/about-documents/ux-diploma-clean.jpg',
+          src: '/about-documents/ux-diploma-clean.webp',
           alt: 'Диплом по дизайну пользовательских веб-интерфейсов Ольги Кузнецовой',
           label: 'Дизайн пользовательских веб-интерфейсов',
         },
         {
-          src: '/about-documents/ux-media-design-clean.jpg',
+          src: '/about-documents/ux-media-design-clean.webp',
           alt: 'Удостоверение о повышении квалификации в области веб-дизайна',
           label: 'Дополнительная подготовка в веб-дизайне',
         },
@@ -123,25 +123,25 @@ export class AboutPageComponent {
       description:
         'Frontend и серверная часть: TypeScript, Angular, API, базы данных, административные интерфейсы и подготовка проекта к публикации.',
       relevance:
-        'Макет сразу проектируется с учётом разработки, а сайт не теряется при передаче между дизайнером и программистом.',
+        'Проектирую макет с учётом будущей разработки, сама переношу его в код и проверяю сайт на разных устройствах.',
       slides: [
         {
-          src: '/about-documents/web-cover-clean.jpg',
+          src: '/about-documents/web-cover-clean.webp',
           alt: 'Обложка диплома о профессиональной переподготовке',
           label: 'Обложка диплома',
         },
         {
-          src: '/about-documents/web-fullstack-clean.jpg',
+          src: '/about-documents/web-fullstack-clean.webp',
           alt: 'Диплом разработчика веб-приложений Ольги Кузнецовой',
           label: 'Fullstack JavaScript / TypeScript',
         },
         {
-          src: '/about-documents/web-basics-clean.jpg',
+          src: '/about-documents/web-basics-clean.webp',
           alt: 'Удостоверение по основам создания веб-сайтов',
           label: 'Основы создания веб-сайтов',
         },
         {
-          src: '/about-documents/web-seo-clean.jpg',
+          src: '/about-documents/web-seo-clean.webp',
           alt: 'Удостоверение о повышении квалификации по SEO',
           label: 'Поисковая оптимизация',
         },

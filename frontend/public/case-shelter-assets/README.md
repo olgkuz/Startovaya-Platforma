@@ -4,11 +4,11 @@
 
 Скриншоты локального Angular-прототипа, подготовленные 21 июля 2026 года:
 
-- `current/home-desktop.png` — главная страница desktop;
-- `current/home-mobile.png` — главная страница mobile;
-- `current/pets-desktop.png` — каталог питомцев;
-- `current/pet-desktop.png` — подробная карточка;
-- `current/adoption-desktop.png` — анкета будущего владельца;
+- `current/home-desktop.webp` — главная страница desktop;
+- `current/home-mobile.webp` — главная страница mobile;
+- `current/pets-desktop.webp` — каталог питомцев;
+- `current/pet-desktop.webp` — подробная карточка;
+- `current/adoption-desktop.webp` — анкета будущего владельца;
 - `current/admin-desktop.png` — административный интерфейс.
 
 ## Статус материалов

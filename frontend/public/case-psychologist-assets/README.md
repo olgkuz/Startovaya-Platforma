@@ -2,13 +2,13 @@
 
 ## Текущий прототип
 
-- `current/home-desktop.png` — актуальная полная desktop-версия главной страницы;
-- `current/home-mobile.png` — актуальная полная mobile-версия главной страницы;
-- `current/booking-flow.png` — первый шаг пошаговой формы заявки;
-- `current/admin-dashboard.png` — desktop-обзор кабинета психолога;
+- `current/home-desktop.webp` — актуальная полная desktop-версия главной страницы;
+- `current/home-mobile.webp` — актуальная полная mobile-версия главной страницы;
+- `current/booking-flow.webp` — первый шаг пошаговой формы заявки;
+- `current/admin-dashboard.webp` — desktop-обзор кабинета психолога;
 - `current/admin-mobile.png` — mobile-версия кабинета.
-- `current/support-button.png` — заметная кнопка с альтернативным бережным действием;
-- `current/support-modal.png` — модальное окно с поддерживающей фразой дня.
+- `current/support-button.webp` — заметная кнопка с альтернативным бережным действием;
+- `current/support-modal.webp` — модальное окно с поддерживающей фразой дня.
 
 Источник: `C:\Users\mail\Psychologist-Ekaterina-Rudneva`.
 

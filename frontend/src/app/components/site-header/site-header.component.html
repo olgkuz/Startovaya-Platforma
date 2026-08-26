@@ -6,12 +6,35 @@
       <span class="logo-note">Сайты для малого бизнеса</span>
     </span>
   </a>
-  <nav class="nav" aria-label="Основная навигация">
+
+  <button
+    #menuButton
+    class="nav-menu-toggle"
+    type="button"
+    aria-controls="site-navigation"
+    [attr.aria-expanded]="isMenuOpen()"
+    [attr.aria-label]="isMenuOpen() ? 'Закрыть основное меню' : 'Открыть основное меню'"
+    (click)="toggleMenu()"
+  >
+    <span>Меню</span>
+    <span class="nav-menu-icon" [class.is-open]="isMenuOpen()" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <nav
+    id="site-navigation"
+    class="nav"
+    [class.is-open]="isMenuOpen()"
+    aria-label="Основная навигация"
+    (click)="closeMenu()"
+  >
     <a href="/#services">Услуги</a>
     <a href="/#cases">Кейсы</a>
-    <a href="/style-lab">Подобрать стиль</a>
     <a href="/#process">Процесс</a>
-    <a href="/about">Обо мне</a>
+    <a href="/#about">Обо мне</a>
+    <a class="nav-tool" href="/style-lab">Конструктор стиля <span aria-hidden="true">→</span></a>
     <a class="nav-cta" href="/#contact">Связаться</a>
   </nav>
 </header>

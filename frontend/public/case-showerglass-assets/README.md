@@ -4,9 +4,9 @@
 
 Обрезанные исследовательские артефакты для публичной страницы кейса. На изображениях оставлены только схемы без заголовков, номеров страниц и окружающего текста:
 
-- `research/user-flow.png` — пользовательские сценарии;
-- `research/site-map.png` — структура сайта;
-- `research/adaptive-wireframes.png` — прототипы для разных экранов.
+- `research/user-flow.webp` — пользовательские сценарии;
+- `research/site-map.webp` — структура сайта;
+- `research/adaptive-wireframes.webp` — прототипы для разных экранов.
 
 ## Source pages
 
@@ -16,10 +16,10 @@
 
 Скриншоты рабочей реализации из production-сборки:
 
-- `current/home-desktop.png` — первый экран desktop;
-- `current/home-mobile.png` — первый экран mobile;
-- `current/configurator-desktop.png` — карточка изделия и конфигуратор;
-- `current/gallery-desktop.png` — актуальная галерея выполненных работ, обновлено 21 июля 2026 года.
+- `current/home-desktop.webp` — первый экран desktop;
+- `current/home-mobile.webp` — первый экран mobile;
+- `current/configurator-desktop.webp` — карточка изделия и конфигуратор;
+- `current/gallery-desktop.webp` — актуальная галерея выполненных работ, обновлено 21 июля 2026 года.
 
 Перед публичным запуском «Стартовой площадки» скриншоты нужно обновить, если рабочий интерфейс изменится.
 

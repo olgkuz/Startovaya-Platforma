@@ -51,7 +51,7 @@
   box-shadow: var(--shadow);
 }
 
-.about-portrait-placeholder > .mono {
+.about-portrait-placeholder > .mono:first-child {
   color: var(--primary);
 }
 
@@ -79,15 +79,12 @@
 
 .about-portrait-placeholder li span {
   color: var(--primary);
-  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 
-.about-portrait-placeholder p {
-  max-width: 260px;
-  margin: 0;
+.about-path-range {
   color: #fff;
-  font-size: 12px;
 }
 
 .about-principles {
@@ -268,6 +265,10 @@
   background: #fff;
   color: var(--ink);
   cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .carousel-buttons button:hover {
@@ -281,16 +282,31 @@
 }
 
 .carousel-dots button {
+  position: relative;
   width: 34px;
-  height: 5px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
-  background: #c8cbd3;
+  border-radius: 8px;
+  background: transparent;
   cursor: pointer;
 }
 
-.carousel-dots button.active {
+.carousel-dots button::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 50%;
+  height: 5px;
+  border-radius: 6px;
+  background: #c8cbd3;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.carousel-dots button:hover::before,
+.carousel-dots button.active::before {
   background: var(--primary);
 }
 

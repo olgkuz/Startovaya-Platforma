@@ -45,17 +45,76 @@
         <figure class="desktop-screen">
           <figcaption class="mono">Desktop</figcaption>
           <div class="screen-frame">
-            <img [src]="caseStudy.desktopImage" [alt]="caseStudy.imageAlt + ' — десктоп'" />
+            <img
+              [src]="caseStudy.desktopImage"
+              [alt]="caseStudy.imageAlt + ' — десктоп'"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </figure>
         <figure class="mobile-screen">
           <figcaption class="mono">Mobile</figcaption>
           <div class="screen-frame">
-            <img [src]="caseStudy.mobileImage" [alt]="caseStudy.imageAlt + ' — мобильная версия'" />
+            <img
+              [src]="caseStudy.mobileImage"
+              [alt]="caseStudy.imageAlt + ' — мобильная версия'"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </figure>
       </div>
     </section>
+
+    @if (caseStudy.scenarioShowcase; as showcase) {
+      <section class="case-section case-scenarios" aria-labelledby="case-scenarios-title">
+        <div class="case-section-head">
+          <div class="eyebrow">Сценарии сервиса</div>
+          <h2 id="case-scenarios-title">{{ showcase.title }}</h2>
+        </div>
+        <div class="case-scenario-grid">
+          @for (item of showcase.items; track item.image) {
+            <figure [class.case-scenario-wide]="item.wide">
+              <figcaption class="mono">{{ item.label }}</figcaption>
+              <div class="case-scenario-frame">
+                <img
+                  [src]="item.image"
+                  [alt]="item.imageAlt"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </figure>
+          }
+        </div>
+      </section>
+    }
+
+    @if (caseStudy.gallery; as gallery) {
+      <section class="case-section case-gallery" aria-labelledby="case-gallery-title">
+        <div class="case-section-head">
+          <div class="eyebrow">Галерея работ</div>
+          <h2 id="case-gallery-title">{{ gallery.title }}</h2>
+        </div>
+        <div class="case-gallery-frame">
+          <img
+            [src]="gallery.image"
+            [alt]="gallery.imageAlt"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <a
+          class="button case-gallery-link"
+          [href]="gallery.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Открыть галерею на сайте ↗
+        </a>
+      </section>
+    }
 
     <section class="case-section case-process" aria-labelledby="case-process-title">
       <div class="case-section-head">
@@ -78,17 +137,22 @@
     <section class="case-result" aria-labelledby="case-result-title">
       <div class="eyebrow">Текущий результат</div>
       <h2 id="case-result-title">{{ caseStudy.result }}</h2>
+      @if (caseStudy.resultNote) {
+        <p>{{ caseStudy.resultNote }}</p>
+      }
       <div class="case-actions">
-        <a class="button button-light" [href]="caseStudy.detailUrl">Подробный разбор проекта</a>
         @if (caseStudy.liveUrl) {
           <a
-            class="case-live-link"
+            class="button button-light"
             [href]="caseStudy.liveUrl"
             target="_blank"
             rel="noopener noreferrer"
           >
             Открыть работающий сайт ↗
           </a>
+          <a class="case-live-link" [href]="caseStudy.detailUrl">Подробный разбор проекта</a>
+        } @else {
+          <a class="button button-light" [href]="caseStudy.detailUrl">Подробный разбор проекта</a>
         }
       </div>
     </section>

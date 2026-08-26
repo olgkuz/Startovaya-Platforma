@@ -1,19 +1,24 @@
 <section class="section section-line" id="cases" aria-labelledby="cases-title">
   <div class="section-head">
     <div class="eyebrow">Кейсы</div>
-    <h2 id="cases-title">Не только финальный экран, но и ход работы</h2>
+    <h2 id="cases-title">Показываю не только результат, но и работу над проектом</h2>
     <p>
-      На отдельных страницах показываю задачу, исследование, структуру, интерфейс и техническую
-      реализацию проекта.
+      В каждом кейсе показываю, с какой задачи начинался проект, какие решения были приняты и что
+      получилось на текущем этапе.
     </p>
   </div>
 
   <div class="cases-grid">
-    @for (item of cases; track item.href) {
-      <a class="case-card" [href]="item.href">
+    @for (item of cases; track item.href; let isFirst = $first) {
+      <a class="case-card" [class.case-card-featured]="isFirst" [href]="item.href">
         <div class="case-media">
-          <img [src]="item.image" [alt]="item.imageAlt" />
-          <span class="mono case-status">{{ item.status }}</span>
+          <picture>
+            <source media="(max-width: 760px)" [srcset]="item.mobileImage" type="image/webp" />
+            <img [src]="item.image" [alt]="item.imageAlt" loading="lazy" decoding="async" />
+          </picture>
+          <span class="mono case-status" [class]="'mono case-status case-status-' + item.statusTone">
+            {{ item.status }}
+          </span>
         </div>
         <div class="case-copy">
           <h3>{{ item.title }}</h3>

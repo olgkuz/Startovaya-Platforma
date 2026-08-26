@@ -175,12 +175,12 @@
 
 Используем:
 
-- `case-showerglass-assets/research/user-flow.png` — пользовательские сценарии;
-- `case-showerglass-assets/research/site-map.png` — структура сайта;
-- `case-showerglass-assets/research/adaptive-wireframes.png` — адаптивные прототипы;
-- `case-showerglass-assets/current/home-desktop.png` — рабочая desktop-версия;
-- `case-showerglass-assets/current/home-mobile.png` — рабочая mobile-версия;
-- `case-showerglass-assets/current/configurator-desktop.png` — конфигуратор;
-- `case-showerglass-assets/current/gallery-desktop.png` — галерея.
+- `frontend/public/case-showerglass-assets/research/user-flow.webp` — пользовательские сценарии;
+- `frontend/public/case-showerglass-assets/research/site-map.webp` — структура сайта;
+- `frontend/public/case-showerglass-assets/research/adaptive-wireframes.webp` — адаптивные прототипы;
+- `frontend/public/case-showerglass-assets/current/home-desktop.webp` — рабочая desktop-версия;
+- `frontend/public/case-showerglass-assets/current/home-mobile.webp` — рабочая mobile-версия;
+- `frontend/public/case-showerglass-assets/current/configurator-desktop.webp` — конфигуратор;
+- `frontend/public/case-showerglass-assets/current/gallery-desktop.webp` — галерея.
 
 Перед публичной публикацией нужно подтвердить разрешение на показ интерфейсов, фотографий и адреса рабочего сайта.

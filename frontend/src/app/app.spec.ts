@@ -25,9 +25,80 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Ваш сайт');
+    expect(compiled.querySelector('.hero-copy .eyebrow')?.textContent).toContain(
+      'Сайты для небольших компаний и частных специалистов',
+    );
+    expect(compiled.querySelector('.hero-copy .lead')?.textContent).toContain(
+      'На всех этапах вы общаетесь напрямую со мной',
+    );
+    expect(compiled.querySelector('.site-card .mono')?.textContent).toContain('03 / готовый сайт');
+    expect(compiled.querySelector('#needs-title')?.textContent).toContain(
+      'Если внутри компании некому заниматься сайтом',
+    );
+    const needs = compiled.querySelectorAll('.need');
+    expect(needs.length).toBe(4);
+    expect(needs[2]?.textContent).toContain('Сложно сформулировать задачу');
+    expect(needs[3]?.textContent).toContain('Не хочется искать команду');
+    expect(compiled.querySelector('#services-title')?.textContent).toContain('С чего можно начать');
+    const services = compiled.querySelectorAll('.service-card');
+    expect(services.length).toBe(4);
+    expect(services[0]?.textContent).toContain('Хочу аудит');
+    expect(services[1]?.textContent).toContain('2–3 недели');
+    expect(services[2]?.textContent).toContain('Нужен сайт');
+    expect(services[3]?.textContent).toContain('Нужен каталог');
+    expect(compiled.querySelector('#services')?.textContent).not.toContain('ориентировочно');
+    expect(compiled.querySelector('#cases-title')?.textContent).toContain(
+      'Показываю не только результат, но и работу над проектом',
+    );
+    const cases = compiled.querySelectorAll<HTMLAnchorElement>('.case-card');
+    expect(cases.length).toBe(4);
+    expect(cases[0]?.classList.contains('case-card-featured')).toBeTrue();
+    expect(cases[0]?.textContent).toContain('Рабочий сайт');
+    expect(cases[1]?.textContent).toContain('Концепт');
+    expect(cases[2]?.textContent).toContain('В разработке');
     expect(
-      compiled.querySelector<HTMLAnchorElement>('a[href="https://t.me/+79110168080"]'),
+      Array.from(cases).every((item) => item.textContent?.includes('Посмотреть кейс')),
+    ).toBeTrue();
+    expect(
+      Array.from(compiled.querySelectorAll<HTMLImageElement>('.case-media img')).every((image) =>
+        image.getAttribute('src')?.includes('home-card-desktop.webp'),
+      ),
+    ).toBeTrue();
+    expect(compiled.querySelector('#process-title')?.textContent).toContain(
+      'От исследованиядо запуска',
+    );
+    const processSteps = compiled.querySelectorAll('.step');
+    expect(processSteps.length).toBe(5);
+    expect(processSteps[0]?.textContent).toContain('Исследуем задачу');
+    expect(processSteps[4]?.textContent).toContain('Разрабатываем и запускаем');
+    expect(compiled.querySelector('#process')?.textContent).not.toContain('Набираем высоту');
+    expect(compiled.querySelector('#about-title')?.textContent).toContain(
+      'Веду проект сама — от первой встречи до публикации',
+    );
+    const facts = compiled.querySelectorAll('.fact');
+    expect(facts.length).toBe(3);
+    expect(facts[0]?.textContent).toContain('Вижу систему целиком');
+    expect(facts[1]?.textContent).toContain('Учитываю задачи бизнеса');
+    expect(facts[2]?.textContent).toContain('Соединяю дизайн и разработку');
+    expect(compiled.querySelector('#about')?.textContent).not.toContain('Образование и опыт');
+    expect(compiled.querySelector('#about .education-path')).toBeNull();
+    const faqQuestions = compiled.querySelectorAll('.faq-list summary');
+    expect(faqQuestions.length).toBe(4);
+    expect(faqQuestions[1]?.textContent).toContain('Как выбирается технология для сайта?');
+    expect(faqQuestions[3]?.textContent).toContain('Входит ли продвижение сайта?');
+    expect(compiled.querySelector('#contact-title')?.textContent).toContain(
+      'Расскажите немного о своём бизнесе',
+    );
+    expect(
+      compiled.querySelector<HTMLAnchorElement>('a[href="https://t.me/StartovayaPloshadkaBot"]'),
     ).toBeTruthy();
+    expect(
+      compiled.querySelector<HTMLAnchorElement>(
+        '.contact-actions a[href="mailto:hello@startovaya-ploshadka.ru"]',
+      )?.textContent,
+    ).toContain('Написать на почту');
+    expect(compiled.querySelector('.footer-links')).toBeTruthy();
+    expect(compiled.querySelector('.footer-legal-links')).toBeTruthy();
   });
 
   it('should render the privacy route', async () => {
@@ -42,6 +113,20 @@ describe('App', () => {
     );
   });
 
+  it('should render the consent route for email and Telegram enquiries', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/consent');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain(
+      'Согласие на обработку персональных данных',
+    );
+    expect(compiled.textContent).toContain('email или через Telegram');
+    expect(compiled.textContent).not.toContain('Черновик для разработки');
+  });
+
   it('should render a case route', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
@@ -49,8 +134,77 @@ describe('App', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Душевые ограждения на заказ');
+    expect(compiled.querySelector('.case-badge')?.textContent).toContain('Рабочий сайт');
+    expect(compiled.querySelector('#case-task-title')?.textContent).toContain(
+      'помочь посетителю подготовиться к расчёту',
+    );
+    expect(compiled.querySelector('#case-gallery-title')?.textContent).toContain(
+      'Примеры установленных ограждений',
+    );
+    expect(
+      compiled.querySelector<HTMLAnchorElement>('a[href="https://www.steklodush-spb.ru/gallery"]'),
+    ).toBeTruthy();
+    expect(compiled.querySelector('#case-result-title')?.textContent).toContain(
+      'оставить заявку на расчёт',
+    );
+    expect(
+      compiled.querySelector<HTMLAnchorElement>(
+        '.case-actions .button[href="https://www.steklodush-spb.ru/"]',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('should render the Shelter concept with its service scenarios', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/cases/shelter');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Shelter — сервис для приюта');
+    expect(compiled.querySelector('.case-badge')?.textContent).toContain('Концепт');
+    expect(compiled.querySelector('#case-task-title')?.textContent).toContain(
+      'не превращать выбор питомца в витрину',
+    );
+    expect(compiled.querySelector('#case-scenarios-title')?.textContent).toContain(
+      'Каталог, анкета и панель сотрудника',
+    );
+    expect(compiled.querySelectorAll('.case-scenario-grid figure').length).toBe(3);
+    expect(compiled.querySelector('.case-gallery')).toBeNull();
+    expect(compiled.querySelector('.case-actions a[target="_blank"]')).toBeNull();
+  });
+
+  it('should render the psychologist case with booking and cabinet scenarios', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/cases/psychologist');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Душевые ограждения на заказ',
+      'Сайт психолога с записью и рабочим кабинетом',
+    );
+    expect(compiled.querySelector('.case-badge')?.textContent).toContain('В разработке');
+    expect(compiled.querySelector('#case-scenarios-title')?.textContent).toContain(
+      'Запись и работа с обращениями',
+    );
+    expect(compiled.querySelectorAll('.case-scenario-grid figure').length).toBe(3);
+  });
+
+  it('should render the artist case as a work in progress', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/cases/artist');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Сайт-портфолио художницы');
+    expect(compiled.querySelector('.case-badge')?.textContent).toContain('В разработке');
+    expect(compiled.querySelectorAll('.case-highlights article').length).toBe(4);
+    expect(compiled.querySelector('.case-scenarios')).toBeNull();
+    expect(compiled.querySelector('#case-result-title')?.textContent).toContain(
+      'Следующие этапы — галерея, карточка картины и административная часть',
     );
   });
 
@@ -62,9 +216,16 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Соединяю содержание, интерфейс и разработку',
+      'Сама проектирую, разрабатываю и запускаю сайты',
     );
     expect(compiled.querySelectorAll('.education-story').length).toBe(4);
+    expect(compiled.querySelector('#principles-title')?.textContent).toContain(
+      'Я отвечаю за проект на всех этапах',
+    );
+    expect(compiled.querySelector('#education-page-title')?.textContent).toContain(
+      'Как складывался мой опыт',
+    );
+    expect(compiled.textContent).not.toContain('Фотографию добавим');
   });
 
   it('should render the interactive style lab route', async () => {
@@ -77,5 +238,38 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Примерьте стиль');
     expect(compiled.querySelectorAll('.palette-choice').length).toBe(4);
     expect(compiled.querySelector('.site-preview')).toBeTruthy();
+    expect(compiled.querySelector('.copy-choice')?.textContent).toContain(
+      'Скопировать выбранное сочетание',
+    );
+    expect(compiled.querySelector('.lab-outro h2')?.textContent).toContain(
+      'Понравившееся сочетание можно взять за отправную точку',
+    );
+    expect(compiled.querySelectorAll('.lab-mobile-jump').length).toBe(2);
+
+    const nicheButtons = compiled.querySelectorAll<HTMLButtonElement>('.choice');
+    nicheButtons[1]?.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.demo-copy h2')?.textContent).toContain(
+      'Разберём задачу и составим план работы',
+    );
+
+    const layoutButtons = compiled.querySelectorAll<HTMLButtonElement>('.segmented button');
+    expect(
+      Array.from(layoutButtons).every((button) => button.hasAttribute('aria-pressed')),
+    ).toBeTrue();
+    expect(
+      compiled.querySelectorAll<HTMLAnchorElement>('.site-preview a[tabindex="-1"]').length,
+    ).toBe(6);
+  });
+
+  it('should render the not-found route', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/missing-page');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Такой страницы нет');
+    expect(compiled.querySelector<HTMLAnchorElement>('a[href="/"]')).toBeTruthy();
   });
 });

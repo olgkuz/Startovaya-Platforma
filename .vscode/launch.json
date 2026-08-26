@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Стартовая площадка: запуск и отладка",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "preLaunchTask": "Стартовая площадка: Angular dev server",
+      "url": "http://localhost:4200/",
+      "webRoot": "${workspaceFolder}/frontend",
+      "sourceMaps": true,
+      "smartStep": true,
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

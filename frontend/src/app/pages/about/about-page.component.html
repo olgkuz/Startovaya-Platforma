@@ -7,50 +7,50 @@
     <section class="about-hero" aria-labelledby="about-page-title">
       <div class="about-hero-copy">
         <div class="eyebrow">Обо мне</div>
-        <h1 id="about-page-title">Соединяю содержание, интерфейс и разработку</h1>
+        <h1 id="about-page-title">Сама проектирую, разрабатываю и запускаю сайты</h1>
         <p>
           Меня зовут Ольга Кузнецова. Я проектирую и разрабатываю сайты для небольших компаний и
-          частных специалистов — от исследования и структуры до публикации.
+          частных специалистов — от первой встречи и структуры до публикации.
         </p>
       </div>
 
-      <div class="about-portrait-placeholder" aria-label="Профессиональная траектория">
-        <span class="mono">одна связанная траектория</span>
+      <div class="about-portrait-placeholder" aria-label="Профессиональный путь">
+        <span class="mono">мой профессиональный путь</span>
         <ol>
-          <li><span>01</span><strong>Системы</strong></li>
-          <li><span>02</span><strong>Бизнес</strong></li>
-          <li><span>03</span><strong>Интерфейсы</strong></li>
-          <li><span>04</span><strong>Разработка</strong></li>
+          <li><span>01</span><strong>Инженерное образование</strong></li>
+          <li><span>02</span><strong>Экономика и маркетинг</strong></li>
+          <li><span>03</span><strong>UX/UI-дизайн</strong></li>
+          <li><span>04</span><strong>Веб-разработка</strong></li>
         </ol>
-        <p>Фотографию добавим после отдельного согласования.</p>
+        <span class="mono about-path-range">2003 → 2025</span>
       </div>
     </section>
 
     <section class="about-principles" aria-labelledby="principles-title">
       <div class="about-principles-copy">
         <div class="eyebrow">Подход</div>
-        <h2 id="principles-title">Не набор разрозненных ролей, а один контекст проекта</h2>
+        <h2 id="principles-title">Я отвечаю за проект на всех этапах</h2>
         <p>
-          Инженерное мышление помогает выстраивать систему, экономика — понимать задачу бизнеса,
-          UX/UI — проектировать путь пользователя, а разработка — доводить решение до рабочего
-          сайта.
+          Инженерное образование помогает мне выстраивать систему, экономика — учитывать задачи
+          бизнеса, UX/UI — делать сайт удобным для посетителя, а разработка — доводить проект до
+          публикации.
         </p>
       </div>
       <div class="principle-grid">
         <article>
           <span class="mono">01</span>
           <h3>Сначала разобраться</h3>
-          <p>До дизайна выясняю, что предлагает бизнес, кому и какие вопросы должен снять сайт.</p>
+          <p>До дизайна выясняю, что предлагает бизнес, кому и какие вопросы должен решить сайт.</p>
         </article>
         <article>
           <span class="mono">02</span>
           <h3>Объяснять понятно</h3>
-          <p>Структура, тексты и интерфейс должны помогать выбору, а не демонстрировать термины.</p>
+          <p>Объясняю структуру и принятые решения обычным языком, без лишних технических терминов.</p>
         </article>
         <article>
           <span class="mono">03</span>
           <h3>Доводить до запуска</h3>
-          <p>Учитываю мобильную версию, формы, админку, техническое SEO и дальнейшее развитие.</p>
+          <p>Сама разрабатываю, тестирую и публикую сайт, а затем передаю владельцу исходники и доступы.</p>
         </article>
       </div>
     </section>
@@ -58,10 +58,9 @@
     <section class="education-section" aria-labelledby="education-page-title">
       <header class="education-title">
         <div class="eyebrow">Образование</div>
-        <h2 id="education-page-title">Четыре этапа профессиональной траектории</h2>
+        <h2 id="education-page-title">Как складывался мой опыт</h2>
         <p>
-          Публикую только безопасные копии документов: регистрационные номера закрыты,
-          оригиналы не размещаются в открытом доступе.
+          На сайте размещены безопасные копии документов с закрытыми регистрационными номерами.
         </p>
       </header>
 
@@ -86,6 +85,7 @@
                   [src]="currentSlide(item).src"
                   [alt]="currentSlide(item).alt"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div class="carousel-bar">

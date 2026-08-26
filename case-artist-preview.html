@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Кейс в разработке: персональный сайт петербургской художницы-пейзажиста. Аудитория, визуальное направление, каталог и простая админка.">
   <title>Кейс сайта художницы — Стартовая / Площадка</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;500;600&amp;family=Onest:wght@400;500;600;700&amp;family=Prata&amp;display=swap" rel="stylesheet">
+  <link href="frontend/public/local-fonts.css" rel="stylesheet">
   <style>
     :root {
       --canvas: #f7f4ec;
@@ -201,7 +199,7 @@
         <div class="status">В разработке · картины и сведения пока демонстрационные</div>
       </div>
       <figure class="hero-visual">
-        <img src="case-artist-assets/current/home-desktop.png" alt="Текущая Angular-версия персонального сайта художницы">
+        <img loading="eager" fetchpriority="high" decoding="async" src="frontend/public/case-artist-assets/current/home-desktop.webp" alt="Текущая Angular-версия персонального сайта художницы">
         <figcaption class="mono caption">Angular frontend / desktop</figcaption>
       </figure>
     </section>
@@ -290,8 +288,8 @@
         <p>Адаптивная страница собрана из самостоятельных компонентов. Пока используются локальные демонстрационные данные; после получения материалов они будут заменены реальными работами без изменения логики и подложек.</p>
       </div>
       <div class="showcase">
-        <figure class="version desktop"><img src="case-artist-assets/current/home-desktop.png" alt="Desktop-версия Angular-сайта художницы"><figcaption><strong>Desktop-версия</strong><span>Angular-компоненты: галерея, история, заказ, автор и будущая админка.</span></figcaption></figure>
-        <figure class="version mobile"><img src="case-artist-assets/current/home-mobile.png" alt="Мобильная версия Angular-сайта художницы"><figcaption><strong>Mobile-версия</strong><span>Картины сохраняют пропорции, а заголовки и сценарии перестраиваются под телефон.</span></figcaption></figure>
+        <figure class="version desktop"><img loading="lazy" decoding="async" src="frontend/public/case-artist-assets/current/home-desktop.webp" alt="Desktop-версия Angular-сайта художницы"><figcaption><strong>Desktop-версия</strong><span>Angular-компоненты: галерея, история, заказ, автор и будущая админка.</span></figcaption></figure>
+        <figure class="version mobile"><img loading="lazy" decoding="async" src="frontend/public/case-artist-assets/current/home-mobile.webp" alt="Мобильная версия Angular-сайта художницы"><figcaption><strong>Mobile-версия</strong><span>Картины сохраняют пропорции, а заголовки и сценарии перестраиваются под телефон.</span></figcaption></figure>
       </div>
       <div class="demo-note">Текущая версия работает без базы данных и backend. Все названия, изображения, размеры и цены демонстрационные. Членство, образование, выставки, условия заказа и доставки будут опубликованы только после подтверждения.</div>
     </section>

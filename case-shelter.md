@@ -200,11 +200,11 @@
 
 Используем:
 
-- `case-shelter-assets/current/home-desktop.png` — главная страница desktop;
-- `case-shelter-assets/current/home-mobile.png` — главная страница mobile;
-- `case-shelter-assets/current/pets-desktop.png` — каталог;
-- `case-shelter-assets/current/pet-desktop.png` — карточка питомца;
-- `case-shelter-assets/current/adoption-desktop.png` — анкета;
+- `frontend/public/case-shelter-assets/current/home-desktop.webp` — главная страница desktop;
+- `frontend/public/case-shelter-assets/current/home-mobile.webp` — главная страница mobile;
+- `frontend/public/case-shelter-assets/current/pets-desktop.webp` — каталог;
+- `frontend/public/case-shelter-assets/current/pet-desktop.webp` — карточка питомца;
+- `frontend/public/case-shelter-assets/current/adoption-desktop.webp` — анкета;
 - `case-shelter-assets/current/admin-desktop.png` — административный интерфейс.
 
 Перед публичной публикацией скриншоты нужно обновить после замены демонстрационного контента и завершения серверной части.
