@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 interface PortfolioCase {
   readonly href: string;
@@ -14,7 +15,9 @@ interface PortfolioCase {
 
 @Component({
   selector: 'app-cases',
+  imports: [RouterLink],
   templateUrl: './cases.component.html',
+  styleUrl: './cases.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CasesComponent {
@@ -28,7 +31,7 @@ export class CasesComponent {
       statusTone: 'live',
       title: 'Душевые ограждения на заказ',
       description:
-        'Сайт локального производства с каталогом, конфигуратором, большой галереей и административной панелью.',
+        'Рабочий сайт локального производства: выбор конструкции и комплектации, большая галерея, полезные статьи, форма заявки и административная панель.',
       action: 'Посмотреть кейс →',
     },
     {

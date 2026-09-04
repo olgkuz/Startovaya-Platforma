@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SiteFooterComponent } from '../../components/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '../../components/site-header/site-header.component';
 
@@ -25,7 +26,7 @@ interface EducationItem {
 
 @Component({
   selector: 'app-about-page',
-  imports: [SiteFooterComponent, SiteHeaderComponent],
+  imports: [RouterLink, SiteFooterComponent, SiteHeaderComponent],
   templateUrl: './about-page.component.html',
   styleUrl: './about-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

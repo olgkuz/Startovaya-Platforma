@@ -10,7 +10,7 @@
 
   <div class="cases-grid">
     @for (item of cases; track item.href; let isFirst = $first) {
-      <a class="case-card" [class.case-card-featured]="isFirst" [href]="item.href">
+      <a class="case-card" [class.case-card-featured]="isFirst" [routerLink]="item.href">
         <div class="case-media">
           <picture>
             <source media="(max-width: 760px)" [srcset]="item.mobileImage" type="image/webp" />

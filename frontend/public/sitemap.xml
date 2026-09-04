@@ -2,30 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://startovaya-ploshadka.ru/</loc>
-    <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://startovaya-ploshadka.ru/about</loc>
-    <lastmod>2026-08-26</lastmod>
-  </url>
-  <url>
-    <loc>https://startovaya-ploshadka.ru/style-lab</loc>
-    <lastmod>2026-08-26</lastmod>
-  </url>
-  <url>
-    <loc>https://startovaya-ploshadka.ru/cases/shower-glass</loc>
-    <lastmod>2026-08-26</lastmod>
-  </url>
-  <url>
-    <loc>https://startovaya-ploshadka.ru/cases/shelter</loc>
-    <lastmod>2026-08-26</lastmod>
-  </url>
-  <url>
-    <loc>https://startovaya-ploshadka.ru/cases/psychologist</loc>
-    <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://startovaya-ploshadka.ru/cases/artist</loc>
-    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://startovaya-ploshadka.ru/cases/psychologist</loc>
+  </url>
+  <url>
+    <loc>https://startovaya-ploshadka.ru/cases/shelter</loc>
+  </url>
+  <url>
+    <loc>https://startovaya-ploshadka.ru/cases/shower-glass</loc>
+  </url>
+  <url>
+    <loc>https://startovaya-ploshadka.ru/style-lab</loc>
   </url>
 </urlset>

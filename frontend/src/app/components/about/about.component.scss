@@ -1,0 +1,158 @@
+.about {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(320px, 0.68fr);
+  column-gap: 72px;
+  align-items: start;
+}
+
+.about-intro .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.about-intro h2 {
+  max-width: 720px;
+  margin: 0;
+}
+
+.about-description p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.about-description p + p {
+  margin-top: 14px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1.22fr);
+  gap: 72px;
+  align-items: stretch;
+  margin-top: 52px;
+}
+
+.about-panel {
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+}
+
+.about-panel .mono {
+  color: #ccd6ff;
+}
+
+.about-stack {
+  font-size: clamp(34px, 3.6vw, 54px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.about-stack span {
+  display: block;
+}
+
+.about-stack span:nth-child(2),
+.about-stack span:nth-child(4) {
+  color: #bfcaff;
+}
+
+.about-stack span:nth-child(3) {
+  color: #ffb5a6;
+}
+
+.about-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.facts {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.about-more {
+  margin-top: 34px;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 34px minmax(180px, 0.72fr) minmax(220px, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact strong {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.fact > span:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fact-number {
+  color: var(--primary);
+}
+
+@media (max-width: 1050px) {
+  .about-content {
+    grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+    gap: 44px;
+  }
+
+  .about-intro {
+    grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.7fr);
+    column-gap: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .about-intro,
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-panel {
+    min-height: 360px;
+    padding: 28px;
+  }
+
+  .about-content {
+    margin-top: 40px;
+  }
+
+  .about-intro h2 {
+    margin-bottom: 22px;
+  }
+
+  .about-description p {
+    font-size: 16px;
+  }
+
+  .fact {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 24px 0;
+  }
+
+  .fact > span:last-child {
+    grid-column: 2;
+  }
+}

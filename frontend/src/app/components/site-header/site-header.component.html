@@ -1,5 +1,5 @@
 <header class="site-header">
-  <a class="logo" href="/" aria-label="Стартовая площадка — на главную">
+  <a class="logo" routerLink="/" aria-label="Стартовая площадка — на главную">
     <span class="logo-mark" aria-hidden="true"></span>
     <span>
       <span class="logo-title">СТАРТОВАЯ / ПЛОЩАДКА</span>
@@ -25,16 +25,19 @@
 
   <nav
     id="site-navigation"
-    class="nav"
-    [class.is-open]="isMenuOpen()"
-    aria-label="Основная навигация"
-    (click)="closeMenu()"
-  >
-    <a href="/#services">Услуги</a>
-    <a href="/#cases">Кейсы</a>
-    <a href="/#process">Процесс</a>
-    <a href="/#about">Обо мне</a>
-    <a class="nav-tool" href="/style-lab">Конструктор стиля <span aria-hidden="true">→</span></a>
-    <a class="nav-cta" href="/#contact">Связаться</a>
+  class="nav"
+  [class.is-open]="isMenuOpen()"
+  aria-label="Основная навигация"
+>
+    <a routerLink="/" fragment="services" (click)="closeMenu()">Услуги</a>
+    <a routerLink="/" fragment="cases" (click)="closeMenu()">Кейсы</a>
+    <a routerLink="/" fragment="process" (click)="closeMenu()">Процесс</a>
+    <a routerLink="/" fragment="about" (click)="closeMenu()">Обо мне</a>
+    <a class="nav-tool" routerLink="/style-lab" (click)="closeMenu()">
+      Конструктор стиля <span aria-hidden="true">→</span>
+    </a>
+    <a class="nav-cta" routerLink="/" fragment="contact" (click)="closeMenu()">
+      Связаться
+    </a>
   </nav>
 </header>

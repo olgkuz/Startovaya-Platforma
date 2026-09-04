@@ -9,6 +9,9 @@
 **/.angular/
 **/coverage/
 **/out-tsc/
+**/playwright-report/
+**/test-results/
+**/blob-report/
 
 # Local browser profiles created by visual checks
 /edge-cdp/

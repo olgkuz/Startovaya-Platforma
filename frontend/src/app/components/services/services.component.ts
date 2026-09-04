@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 interface Service {
   readonly number: string;
@@ -14,7 +15,9 @@ interface Service {
 
 @Component({
   selector: 'app-services',
+  imports: [RouterLink],
   templateUrl: './services.component.html',
+  styleUrl: './services.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesComponent {

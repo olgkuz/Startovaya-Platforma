@@ -307,6 +307,12 @@
     padding: 60px 0 70px;
   }
 
+  .case-hero h1 {
+    font-size: clamp(38px, 12vw, 54px);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
   .case-task,
   .case-result {
     margin-right: -6px;

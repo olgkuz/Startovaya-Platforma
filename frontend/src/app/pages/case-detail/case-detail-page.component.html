@@ -2,12 +2,12 @@
   <app-site-header />
 
   <main class="case-page">
-    <a class="case-back" href="/#cases">← Все кейсы</a>
+    <a class="case-back" routerLink="/" fragment="cases">← Все кейсы</a>
 
     <section class="case-hero">
       <div>
         <div class="eyebrow">{{ caseStudy.eyebrow }}</div>
-        <h1>{{ caseStudy.title }}</h1>
+        <h1>{{ caseStudy.pageTitle ?? caseStudy.title }}</h1>
       </div>
       <div class="case-intro">
         <span class="mono case-badge">{{ caseStudy.status }}</span>
@@ -70,7 +70,7 @@
     @if (caseStudy.scenarioShowcase; as showcase) {
       <section class="case-section case-scenarios" aria-labelledby="case-scenarios-title">
         <div class="case-section-head">
-          <div class="eyebrow">Сценарии сервиса</div>
+          <div class="eyebrow">{{ showcase.eyebrow ?? 'Сценарии сервиса' }}</div>
           <h2 id="case-scenarios-title">{{ showcase.title }}</h2>
         </div>
         <div class="case-scenario-grid">
@@ -78,12 +78,7 @@
             <figure [class.case-scenario-wide]="item.wide">
               <figcaption class="mono">{{ item.label }}</figcaption>
               <div class="case-scenario-frame">
-                <img
-                  [src]="item.image"
-                  [alt]="item.imageAlt"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img [src]="item.image" [alt]="item.imageAlt" loading="lazy" decoding="async" />
               </div>
             </figure>
           }
@@ -98,12 +93,7 @@
           <h2 id="case-gallery-title">{{ gallery.title }}</h2>
         </div>
         <div class="case-gallery-frame">
-          <img
-            [src]="gallery.image"
-            [alt]="gallery.imageAlt"
-            loading="lazy"
-            decoding="async"
-          />
+          <img [src]="gallery.image" [alt]="gallery.imageAlt" loading="lazy" decoding="async" />
         </div>
         <a
           class="button case-gallery-link"

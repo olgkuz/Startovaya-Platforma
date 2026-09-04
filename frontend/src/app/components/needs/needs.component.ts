@@ -9,6 +9,7 @@ interface BusinessNeed {
 @Component({
   selector: 'app-needs',
   templateUrl: './needs.component.html',
+  styleUrl: './needs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NeedsComponent {

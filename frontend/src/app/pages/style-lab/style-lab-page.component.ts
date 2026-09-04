@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SiteFooterComponent } from '../../components/site-footer/site-footer.component';
 import { SiteHeaderComponent } from '../../components/site-header/site-header.component';
 
@@ -37,7 +38,7 @@ interface FontPair {
 
 @Component({
   selector: 'app-style-lab-page',
-  imports: [SiteHeaderComponent, SiteFooterComponent],
+  imports: [RouterLink, SiteHeaderComponent, SiteFooterComponent],
   templateUrl: './style-lab-page.component.html',
   styleUrl: './style-lab-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

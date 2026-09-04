@@ -5,9 +5,21 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node scripts/sync-search-files.mjs",
+    "check:prerender": "node scripts/check-prerender.mjs",
+    "check:search-files": "node scripts/sync-search-files.mjs --check",
+    "check:social-images": "node scripts/check-social-images.mjs",
+    "generate:social-images": "node scripts/generate-social-images.mjs",
+    "lint": "ng lint",
+    "lint:fix": "ng lint --fix",
     "optimize:images": "node scripts/optimize-images.mjs --delete-originals",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:headed": "playwright test --headed",
+    "check": "npm run lint && npm run test:ci && npm run build && npm run check:prerender && npm run check:search-files && npm run check:social-images && npm run e2e"
   },
   "prettier": {
     "printWidth": 100,
@@ -23,21 +35,27 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "^20.3.29",
-    "@angular/compiler": "^20.3.29",
-    "@angular/core": "^20.3.29",
-    "@angular/forms": "^20.3.29",
-    "@angular/platform-browser": "^20.3.29",
-    "@angular/router": "^20.3.29",
+    "@angular/common": "20.3.29",
+    "@angular/compiler": "20.3.29",
+    "@angular/core": "20.3.29",
+    "@angular/forms": "20.3.29",
+    "@angular/platform-browser": "20.3.29",
+    "@angular/platform-server": "20.3.29",
+    "@angular/router": "20.3.29",
+    "@angular/ssr": "20.3.32",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular/build": "^20.3.9",
-    "@angular/cli": "^20.3.9",
-    "@angular/compiler-cli": "^20.3.29",
+    "@angular/build": "20.3.32",
+    "@angular/cli": "20.3.32",
+    "@angular/compiler-cli": "20.3.29",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.62.1",
     "@types/jasmine": "~5.1.0",
+    "angular-eslint": "^20.7.0",
+    "eslint": "^9.39.5",
     "jasmine-core": "~5.9.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
@@ -45,6 +63,7 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "sharp": "^0.35.3",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.68.0"
   }
 }

@@ -9,6 +9,7 @@ interface ProcessStep {
 @Component({
   selector: 'app-process',
   templateUrl: './process.component.html',
+  styleUrl: './process.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProcessComponent {
