@@ -5,7 +5,7 @@ set -Eeuo pipefail
 readonly REPOSITORY_ROOT='/opt/startovaya-platforma'
 readonly FRONTEND_ROOT="${REPOSITORY_ROOT}/frontend"
 readonly BUILD_ROOT="${FRONTEND_ROOT}/dist/startovaya-platforma-frontend/browser"
-readonly WEB_ROOT='/var/www/startovaya-ploshadka.ru'
+readonly WEB_ROOT='/var/www/startovaya-ploshadka.ru/current'
 readonly BACKUP_ROOT='/var/backups/startovaya-ploshadka'
 readonly SITE_ORIGIN='https://startovaya-ploshadka.ru'
 
@@ -41,7 +41,7 @@ rollback() {
 trap rollback ERR
 
 [[ "${EUID}" -eq 0 ]] || fail 'запустите скрипт от root'
-[[ "${WEB_ROOT}" == '/var/www/startovaya-ploshadka.ru' ]] || fail 'неожиданный путь публикации'
+[[ "${WEB_ROOT}" == '/var/www/startovaya-ploshadka.ru/current' ]] || fail 'неожиданный путь публикации'
 [[ -d "${REPOSITORY_ROOT}/.git" ]] || fail "репозиторий не найден: ${REPOSITORY_ROOT}"
 [[ -d "${WEB_ROOT}" ]] || fail "текущая версия сайта не найдена: ${WEB_ROOT}"
 
