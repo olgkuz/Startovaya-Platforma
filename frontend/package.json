@@ -9,6 +9,8 @@
     "check:prerender": "node scripts/check-prerender.mjs",
     "check:search-files": "node scripts/sync-search-files.mjs --check",
     "check:social-images": "node scripts/check-social-images.mjs",
+    "check:favicons": "node scripts/check-favicons.mjs",
+    "generate:favicons": "node scripts/generate-favicons.mjs",
     "generate:social-images": "node scripts/generate-social-images.mjs",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
@@ -19,7 +21,7 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:headed": "playwright test --headed",
-    "check": "npm run lint && npm run test:ci && npm run build && npm run check:prerender && npm run check:search-files && npm run check:social-images && npm run e2e"
+    "check": "npm run lint && npm run test:ci && npm run build && npm run check:prerender && npm run check:search-files && npm run check:social-images && npm run check:favicons && npm run e2e"
   },
   "prettier": {
     "printWidth": 100,

@@ -69,6 +69,7 @@ npm run build
 npm run check:prerender
 npm run check:search-files
 npm run check:social-images
+npm run check:favicons
 
 [[ -f "${BUILD_ROOT}/index.html" ]] || fail 'в сборке отсутствует index.html'
 [[ -f "${BUILD_ROOT}/cases/shower-glass/index.html" ]] || fail 'не предрендерен кейс душевых ограждений'
